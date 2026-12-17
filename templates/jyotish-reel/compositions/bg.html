@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #bg-base {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(60, 26, 110, 0.55), rgba(26, 11, 46, 0) 70%),
+        radial-gradient(ellipse 60% 40% at 15% 70%, rgba(110, 14, 48, 0.35), rgba(0, 0, 0, 0) 70%),
+        radial-gradient(ellipse 55% 38% at 88% 55%, rgba(70, 20, 120, 0.35), rgba(0, 0, 0, 0) 70%),
+        linear-gradient(to bottom, #090614 0%, #120a26 21%, #1a0b2e 38%, #2c0a22 47%, #4a0a1c 57%, #2a0a22 70%, #160a26 84%, #0b0616 100%);
+    }
+    #bg-aura {
+      position: absolute; left: 90px; top: 0px; width: 900px; height: 860px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 176, 40, 0.30) 0%, rgba(255, 120, 20, 0.12) 30%, rgba(160, 30, 40, 0.06) 52%, rgba(0, 0, 0, 0) 70%);
+    }
+    #bg-wm { position: absolute; left: 40px; top: -70px; width: 1000px; height: 1000px; opacity: 0.11; }
+    #bg-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1100px; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-base"></div>
+    <div id="bg-aura"></div>
+    <svg id="bg-wm" viewBox="-500 -500 1000 1000" data-layout-ignore></svg>
+    <canvas id="bg-fx" width="1080" height="1100" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const D = 68.4;
+      // ---- Vedic chakra watermark (built once, rotated by the timeline) ----
+      const wm = document.getElementById("bg-wm");
+      const ns = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); wm.appendChild(e); return e; };
+      const G = "#f5c76a";
+      [480, 452, 360, 330, 205, 190].forEach((r, i) => el("circle", { r, fill: "none", stroke: G, "stroke-width": i % 2 ? 1.4 : 3 }));
+      for (let i = 0; i < 12; i++) {           // 12 rashi spokes
+        const a = (i * Math.PI) / 6;
+        el("line", { x1: 205 * Math.cos(a), y1: 205 * Math.sin(a), x2: 452 * Math.cos(a), y2: 452 * Math.sin(a), stroke: G, "stroke-width": 1.6 });
+      }
+      for (let i = 0; i < 27; i++) {           // 27 nakshatra beads
+        const a = (i * 2 * Math.PI) / 27;
+        el("circle", { cx: 466 * Math.cos(a), cy: 466 * Math.sin(a), r: 5, fill: G });
+      }
+      for (let i = 0; i < 36; i++) {           // lotus petals
+        const a = (i * 2 * Math.PI) / 36, a2 = a + Math.PI / 36, a3 = a + Math.PI / 18;
+        const p = (r, t) => `${(r * Math.cos(t)).toFixed(1)},${(r * Math.sin(t)).toFixed(1)}`;
+        el("path", { d: `M${p(330, a)} Q${p(300, a2)} ${p(360, a2)} Q${p(300, a2)} ${p(330, a3)}`, fill: "none", stroke: G, "stroke-width": 1.3 });
+      }
+      // North-Indian kundali in the centre
+      const s = 140;
+      el("rect", { x: -s, y: -s, width: 2 * s, height: 2 * s, fill: "none", stroke: G, "stroke-width": 2 });
+      el("path", { d: `M${-s},${-s} L${s},${s} M${s},${-s} L${-s},${s} M0,${-s} L${s},0 L0,${s} L${-s},0 Z`, fill: "none", stroke: G, "stroke-width": 2 });
+
+      // ---- Stars + embers on canvas, drawn from time alone ----
+      const cv = document.getElementById("bg-fx"), cx = cv.getContext("2d");
+      let seed = 4242; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const stars = Array.from({ length: 190 }, () => ({ x: rnd() * 1080, y: rnd() * 980, r: 0.4 + rnd() * 1.5, w: 0.6 + rnd() * 2.2, p: rnd() * 6.28, b: 0.25 + rnd() * 0.6 }));
+      const embers = Array.from({ length: 64 }, () => ({ x: rnd() * 1080, y: rnd() * 1100, v: 14 + rnd() * 38, s: 0.9 + rnd() * 2.6, sw: 8 + rnd() * 26, f: 0.2 + rnd() * 0.7, p: rnd() * 6.28, hue: 28 + rnd() * 22 }));
+      function renderAt(t) {
+        cx.clearRect(0, 0, 1080, 1100);
+        for (const st of stars) {
+          const a = st.b * (0.55 + 0.45 * Math.sin(st.p + t * st.w));
+          cx.fillStyle = `rgba(255,240,210,${a.toFixed(3)})`;
+          cx.beginPath(); cx.arc(st.x, st.y, st.r, 0, 6.283); cx.fill();
+        }
+        cx.globalCompositeOperation = "lighter";
+        for (const e of embers) {
+          const H = 1100;
+          let y = (e.y - e.v * t) % H; if (y < 0) y += H;
+          const x = e.x + Math.sin(e.p + t * e.f) * e.sw;
+          const fade = Math.min(1, y / 260) * Math.min(1, (H - y) / 160);
+          const fl = 0.55 + 0.45 * Math.sin(e.p * 3 + t * (2 + e.f * 4));
+          const a = 0.75 * fade * fl;
+          const g = cx.createRadialGradient(x, y, 0, x, y, e.s * 4);
+          g.addColorStop(0, `hsla(${e.hue},100%,72%,${a.toFixed(3)})`);
+          g.addColorStop(0.35, `hsla(${e.hue - 8},100%,55%,${(a * 0.45).toFixed(3)})`);
+          g.addColorStop(1, "hsla(20,100%,50%,0)");
+          cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, e.s * 4, 0, 6.283); cx.fill();
+        }
+        cx.globalCompositeOperation = "source-over";
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg-wm", { rotation: 0 }, { rotation: 38, duration: D, ease: "none" }, 0);
+      // temple-aura glow breathes with the story: brighter on the hook and the CTA
+      tl.fromTo("#bg-aura", { opacity: 0.35, scale: 0.9 }, { opacity: 1, scale: 1, duration: 2.4, ease: "power2.out" }, 0);
+      tl.to("#bg-aura", { opacity: 0.6, duration: 6, ease: "sine.inOut" }, 9.5);
+      tl.to("#bg-aura", { opacity: 0.85, duration: 3, ease: "sine.inOut" }, 39);
+      tl.to("#bg-aura", { opacity: 0.6, duration: 3, ease: "sine.inOut" }, 47);
+      tl.to("#bg-aura", { opacity: 1, scale: 1.05, duration: 3, ease: "sine.inOut" }, 59.5);
+      tl.to("#bg-aura", { opacity: 0.55, scale: 1.0, duration: 1.2, ease: "sine.inOut" }, 64.3);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

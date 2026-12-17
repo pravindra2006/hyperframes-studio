@@ -1,0 +1,135 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ct-emblem { position: absolute; left: 400px; top: 300px; width: 280px; height: 280px; }
+    #ct-om {
+      position: absolute; left: 400px; top: 300px; width: 280px; height: 280px; line-height: 280px; text-align: center;
+      font-family: "Noto Sans Devanagari", sans-serif; font-weight: 900; font-size: 120px; color: #ffc94a;
+      text-shadow: 0 0 30px rgba(255, 170, 0, 0.8);
+    }
+    #ct-q {
+      position: absolute; left: 0; top: 606px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 64px; line-height: 1;
+      filter: drop-shadow(0 0 16px rgba(255, 160, 0, 0.5)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.9));
+    }
+    #ct-q span { background: linear-gradient(180deg, #fff4c8, #ffc233 55%, #c57a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #ct-q2 {
+      position: absolute; left: 0; top: 694px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: 0.06em; color: #fff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
+    }
+    #ct-q2 b { color: #ffb800; }
+    #ct-label {
+      position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 36px; letter-spacing: 0.24em; color: #ffd98a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    #ct-pill {
+      position: absolute; left: 120px; top: 400px; width: 840px; height: 128px; border-radius: 64px;
+      background: linear-gradient(180deg, #ffffff, #f3ecff); border: 4px solid #ffc233;
+      box-shadow: 0 0 0 8px rgba(255, 184, 0, 0.18), 0 0 46px rgba(255, 170, 0, 0.55), 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    #ct-ava {
+      position: absolute; left: 20px; top: 18px; width: 84px; height: 84px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffd98a, #d97a00 70%, #7a3d00);
+      font-family: "Noto Sans Devanagari", sans-serif; font-weight: 900; font-size: 44px; line-height: 84px; text-align: center; color: #3a0a10;
+    }
+    #ct-ph {
+      position: absolute; left: 130px; top: 0; height: 120px; line-height: 120px;
+      font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 34px; color: #9a8fb0; white-space: nowrap;
+    }
+    #ct-type {
+      position: absolute; left: 130px; top: 0; height: 120px; line-height: 120px; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; letter-spacing: 0.04em; color: #2a0b3e;
+    }
+    #ct-type span { display: inline-block; opacity: 0; }
+    #ct-caret { position: absolute; left: 132px; top: 30px; width: 5px; height: 60px; background: #d97a00; border-radius: 3px; }
+    #ct-send {
+      position: absolute; right: 18px; top: 18px; width: 84px; height: 84px; border-radius: 50%;
+      background: linear-gradient(135deg, #ffd24a, #ff9a00); box-shadow: 0 6px 16px rgba(200, 100, 0, 0.5);
+    }
+    #ct-hand { position: absolute; left: 820px; top: 700px; width: 90px; height: 110px; }
+    #ct-badge {
+      position: absolute; left: 150px; top: 590px; width: 780px; height: 112px; border-radius: 28px; overflow: hidden;
+      background: linear-gradient(135deg, rgba(60, 10, 26, 0.96), rgba(26, 8, 46, 0.96));
+      border: 3px solid #ffb800; box-shadow: 0 0 36px rgba(255, 160, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.6);
+      display: flex; align-items: center; justify-content: center; gap: 22px;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 40px; color: #fff; white-space: nowrap;
+    }
+    #ct-badge b { color: #ffb800; }
+    #ct-shine { position: absolute; left: -200px; top: -20px; width: 120px; height: 160px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 245, 210, 0.55), rgba(255, 255, 255, 0)); }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <svg id="ct-emblem" viewBox="-140 -140 280 280" data-layout-allow-overflow></svg>
+    <div id="ct-om">ॐ</div>
+    <div id="ct-q"><span>KAAL SARP DOSH?</span></div>
+    <div id="ct-q2"><b>UPAAY</b> JAANNA CHAHTE HAIN?</div>
+
+    <div id="ct-label">COMMENT KAREIN</div>
+    <div id="ct-pill">
+      <div id="ct-ava">ॐ</div>
+      <div id="ct-ph">Add a comment...</div>
+      <div id="ct-type"><span id="ct-l1">U</span><span id="ct-l2">P</span><span id="ct-l3">A</span><span id="ct-l4">A</span><span id="ct-l5">Y</span></div>
+      <div id="ct-caret"></div>
+      <div id="ct-send"><svg viewBox="-42 -42 84 84" width="84" height="84"><path d="M-20,-2 L22,-18 L10,22 L2,6 Z M2,6 L22,-18" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg></div>
+    </div>
+    <svg id="ct-hand" viewBox="0 0 90 110" data-layout-allow-overflow>
+      <path d="M30,8 c0,-8 14,-8 14,0 v38 c2,-6 14,-6 14,2 v6 c2,-6 14,-6 14,2 v6 c2,-6 13,-5 13,3 v24 c0,14 -10,26 -26,26 h-10 c-12,0 -18,-6 -24,-14 l-18,-26 c-6,-8 4,-16 11,-9 l12,12 Z"
+        fill="#fff" stroke="#2a0b3e" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    <div id="ct-badge">
+      <svg viewBox="-30 -30 60 60" width="56" height="56"><path d="M-24,-2 L26,-22 L12,26 L2,8 Z M2,8 L26,-22" fill="#ffb800" stroke="#ffb800" stroke-width="3" stroke-linejoin="round" /></svg>
+      <span>DIRECT REMEDY IN <b>DM</b></span>
+      <div id="ct-shine"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const S = 55.52, T = (a) => a - S;
+      const ns = "http://www.w3.org/2000/svg", em = document.getElementById("ct-emblem");
+      const add = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); em.appendChild(e); return e; };
+      [134, 126, 104].forEach((r, i) => add("circle", { r, fill: "none", stroke: "#ffc94a", "stroke-width": i === 1 ? 1.5 : 4 }));
+      for (let i = 0; i < 24; i++) { const a = (i * Math.PI) / 12; add("line", { x1: 104 * Math.cos(a), y1: 104 * Math.sin(a), x2: 126 * Math.cos(a), y2: 126 * Math.sin(a), stroke: "#ffc94a", "stroke-width": 2.5 }); }
+      for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6 + Math.PI / 12; add("circle", { cx: 116 * Math.cos(a), cy: 116 * Math.sin(a), r: 4, fill: "#ffd24a" }); }
+
+      const tl = gsap.timeline({ paused: true });
+      // A. "Yadi aapki kundali mein Kaal Sarp Dosh hai..."
+      tl.fromTo(["#ct-emblem", "#ct-om"], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, T(55.62));
+      tl.fromTo("#ct-emblem", { rotation: 0 }, { rotation: 90, duration: 8.9, ease: "none" }, T(55.52));
+      tl.fromTo("#ct-q", { opacity: 0, scale: 1.3, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, T(56.72));
+      tl.fromTo("#ct-q2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T(58.35));
+      // B. "To comment karein UPAAY"
+      tl.to(["#ct-q", "#ct-q2"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, T(59.62));
+      tl.to(["#ct-emblem", "#ct-om"], { y: -180, scale: 0.46, opacity: 0.85, duration: 0.5, ease: "power3.inOut" }, T(59.62));
+      tl.fromTo("#ct-label", { opacity: 0, scale: 1.12, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, T(60.05));
+      tl.fromTo("#ct-pill", { opacity: 0, scale: 0.7, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, T(60.08));
+      tl.fromTo("#ct-caret", { opacity: 0 }, { opacity: 1, duration: 0.01 }, T(60.3));
+      tl.to("#ct-ph", { opacity: 0, duration: 0.1 }, T(60.52));
+      const letters = ["#ct-l1", "#ct-l2", "#ct-l3", "#ct-l4", "#ct-l5"], lx = [0, 52, 100, 150, 199, 250];
+      letters.forEach((id, i) => {
+        const t = 60.55 + i * 0.09;
+        tl.fromTo(id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, T(t));
+        tl.to("#ct-caret", { x: lx[i + 1], duration: 0.06, ease: "none" }, T(t));
+      });
+      tl.to("#ct-caret", { opacity: 0, duration: 0.01, yoyo: true, repeat: 1, repeatDelay: 0.2 }, T(61.0));
+      tl.to("#ct-caret", { opacity: 0, duration: 0.01 }, T(61.42));
+      // tap send
+      tl.fromTo("#ct-hand", { opacity: 0, x: 60, y: 120 }, { opacity: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, T(60.75));
+      tl.to("#ct-hand", { x: 43, y: -244, duration: 0.42, ease: "power3.inOut" }, T(61.0));
+      tl.to("#ct-hand", { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "30% 5%" }, T(61.42));
+      tl.to("#ct-send", { scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, T(61.42));
+      tl.to("#ct-pill", { boxShadow: "0 0 0 14px rgba(255,184,0,0.28), 0 0 80px rgba(255,170,0,0.95), 0 18px 40px rgba(0,0,0,0.6)", duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T(61.5));
+      tl.to("#ct-hand", { opacity: 0, y: -180, duration: 0.3, ease: "power2.in" }, T(61.9));
+      // C. "remedy aapke DM mein direct pahunch jayegi"
+      tl.fromTo("#ct-badge", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, T(62.22));
+      tl.fromTo("#ct-shine", { x: 0 }, { x: 1100, duration: 0.9, ease: "power2.inOut" }, T(62.95));
+      // smooth exit into the brand outro: everything lifts and dissolves, top to bottom
+      tl.to(["#ct-emblem", "#ct-om"], { y: -230, opacity: 0, filter: "blur(8px)", duration: 0.55, ease: "power2.in" }, T(64.12));
+      tl.to("#ct-label", { y: -40, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power2.in" }, T(64.16));
+      tl.to("#ct-pill", { y: -40, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power2.in" }, T(64.2));
+      tl.to("#ct-badge", { y: -40, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power2.in" }, T(64.26));
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

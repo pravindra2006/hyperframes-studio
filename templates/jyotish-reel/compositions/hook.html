@@ -1,0 +1,148 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #hk-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; }
+    #hk-chakra { position: absolute; left: 290px; top: 170px; width: 500px; height: 500px; }
+    .hk-layer { position: absolute; left: 0; top: 0; width: 500px; height: 500px; overflow: visible; }
+    #hk-glow {
+      position: absolute; left: 240px; top: 120px; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 190, 60, 0.42) 0%, rgba(255, 120, 20, 0.16) 38%, rgba(0, 0, 0, 0) 68%);
+    }
+    #hk-wave {
+      position: absolute; left: 290px; top: 170px; width: 500px; height: 500px; border-radius: 50%;
+      border: 6px solid rgba(220, 30, 50, 0.9); box-shadow: 0 0 40px rgba(255, 40, 60, 0.8), inset 0 0 40px rgba(255, 40, 60, 0.6);
+    }
+    #hk-jai {
+      position: absolute; left: 0; top: 606px; width: 1080px; text-align: center;
+      font-family: "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 76px; color: #ffd98a;
+      text-shadow: 0 0 24px rgba(255, 170, 40, 0.75), 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+    #hk-title {
+      position: absolute; left: 0; top: 612px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 86px; letter-spacing: 0.02em; line-height: 1;
+      filter: drop-shadow(0 0 18px rgba(255, 160, 0, 0.55)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.9));
+    }
+    .hk-w { display: inline-block; margin: 0 10px; }
+    .hk-w span {
+      background: linear-gradient(180deg, #fff4c8 0%, #ffd24a 38%, #ffb800 58%, #c57a00 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    #hk-sub {
+      position: absolute; left: 0; top: 735px; width: 1080px; text-align: center;
+      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 32px; letter-spacing: 0.3em; color: #f5d48a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    #hk-sub i { font-style: normal; color: #ffb800; letter-spacing: 0; padding: 0 10px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage">
+      <div id="hk-glow"></div>
+      <div id="hk-wave"></div>
+      <div id="hk-chakra">
+        <div id="hk-ringrot" class="hk-layer"><svg id="hk-ringsvg" class="hk-layer" viewBox="-250 -250 500 500" overflow="visible" data-layout-allow-overflow><defs>
+          <linearGradient id="hk-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff1b8" /><stop offset="0.45" stop-color="#ffc233" /><stop offset="1" stop-color="#b86e00" />
+          </linearGradient>
+          <linearGradient id="hk-snake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe08a" /><stop offset="0.5" stop-color="#d99000" /><stop offset="1" stop-color="#7a3d00" />
+          </linearGradient>
+          <filter id="hk-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs><g id="hk-ring" filter="url(#hk-soft)"></g></svg></div>
+        <svg id="hk-kundsvg" class="hk-layer" viewBox="-250 -250 500 500" overflow="visible" data-layout-allow-overflow><g id="hk-kundali"></g></svg>
+        <svg id="hk-snakeLsvg" class="hk-layer" viewBox="-250 -250 500 500" overflow="visible" data-layout-allow-overflow><g id="hk-snakeL"></g></svg>
+        <svg id="hk-snakeRsvg" class="hk-layer" viewBox="-250 -250 500 500" overflow="visible" data-layout-allow-overflow><g id="hk-snakeR"></g></svg>
+      </div>
+      <div id="hk-jai" class="clip" data-start="0" data-duration="1.6">॥ जय गुरुदेव ॥</div>
+      <div id="hk-title"><div class="hk-w" id="hk-w1"><span>KAAL</span></div><div class="hk-w" id="hk-w2"><span>SARP</span></div><div class="hk-w" id="hk-w3"><span>DOSH</span></div></div>
+      <div id="hk-sub"><i>◆</i>KUNDALI KA SACH<i>◆</i></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const ns = "http://www.w3.org/2000/svg";
+      const add = (parent, tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); document.getElementById(parent).appendChild(e); return e; };
+      const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+      // Ornate chakra
+      [196, 186, 150, 142].forEach((r, i) => add("hk-ring", "circle", { r, fill: "none", stroke: "url(#hk-gold)", "stroke-width": i % 2 ? 1.5 : 4 }));
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6, [x1, y1] = P(150, a), [x2, y2] = P(186, a);
+        add("hk-ring", "line", { x1, y1, x2, y2, stroke: "url(#hk-gold)", "stroke-width": 2.5 });
+        const [bx, by] = P(168, a + Math.PI / 12);
+        add("hk-ring", "circle", { cx: bx, cy: by, r: 4.5, fill: "#ffd24a" });
+      }
+      for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12, [x, y] = P(208, a);
+        add("hk-ring", "path", { d: `M${x} ${y} l${6 * Math.cos(a + 1.57)} ${6 * Math.sin(a + 1.57)} l${10 * Math.cos(a)} ${10 * Math.sin(a)} l${-12 * Math.cos(a + 1.57)} ${-12 * Math.sin(a + 1.57)} Z`, fill: "#e8a420" });
+      }
+      // Kundali (north-indian) inside the ring
+      const s = 92;
+      add("hk-kundali", "rect", { x: -s, y: -s, width: 2 * s, height: 2 * s, fill: "rgba(20,8,30,0.55)", stroke: "#ffd24a", "stroke-width": 3 });
+      add("hk-kundali", "path", { d: `M${-s},${-s} L${s},${s} M${s},${-s} L${-s},${s} M0,${-s} L${s},0 L0,${s} L${-s},0 Z`, fill: "none", stroke: "#ffd24a", "stroke-width": 2.5 });
+      // Twin serpents coiling around the ring (tapered bodies, heads meeting at the top)
+      function serpent(id, mirror) {
+        const n = 90, R0 = 226, th0 = (-78 * Math.PI) / 180, th1 = (-262 * Math.PI) / 180;
+        const L = [], Rr = [];
+        let pts = [];
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, th = th0 + (th1 - th0) * u, r = R0 + 13 * Math.sin(u * Math.PI * 5);
+          pts.push(P(r, th));
+        }
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)];
+          let tx = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tx, ty); tx /= m; ty /= m;
+          const w = 13 * Math.pow(1 - u, 0.7) + 1.2;
+          L.push([pts[i][0] - ty * w, pts[i][1] + tx * w]); Rr.push([pts[i][0] + ty * w, pts[i][1] - tx * w]);
+        }
+        const fx = (p) => `${(mirror ? -p[0] : p[0]).toFixed(1)},${p[1].toFixed(1)}`;
+        const d = "M" + L.map(fx).join(" L") + " L" + Rr.reverse().map(fx).join(" L") + " Z";
+        add(id, "path", { d, fill: "url(#hk-snake)", stroke: "#5a2a00", "stroke-width": 1.5 });
+        // scale pattern along the spine
+        for (let i = 4; i < n - 6; i += 4) add(id, "circle", { cx: mirror ? -pts[i][0] : pts[i][0], cy: pts[i][1], r: 3.2 * (1 - i / n) + 0.8, fill: "rgba(90,40,0,0.55)" });
+        // head
+        const h = pts[0], h2 = pts[3]; let ang = Math.atan2(h[1] - h2[1], (mirror ? -1 : 1) * (h[0] - h2[0]));
+        const hx = mirror ? -h[0] : h[0];
+        const g = add(id, "g", { transform: `translate(${hx.toFixed(1)},${h[1].toFixed(1)}) rotate(${(ang * 180) / Math.PI})` });
+        const head = document.createElementNS(ns, "path");
+        head.setAttribute("d", "M-6,-15 C14,-17 30,-8 34,0 C30,8 14,17 -6,15 Z"); head.setAttribute("fill", "url(#hk-snake)"); head.setAttribute("stroke", "#5a2a00"); head.setAttribute("stroke-width", "1.5");
+        g.appendChild(head);
+        const eye = document.createElementNS(ns, "circle"); eye.setAttribute("cx", "16"); eye.setAttribute("cy", mirror ? "6" : "-6"); eye.setAttribute("r", "3.4"); eye.setAttribute("fill", "#ff2a2a");
+        g.appendChild(eye);
+        const tongue = document.createElementNS(ns, "path"); tongue.setAttribute("d", "M34,0 L46,0 L52,-4 M46,0 L52,4"); tongue.setAttribute("stroke", "#ff3b3b"); tongue.setAttribute("stroke-width", "2"); tongue.setAttribute("fill", "none");
+        g.appendChild(tongue);
+      }
+      serpent("hk-snakeL", false);
+      serpent("hk-snakeR", true);
+
+      const tl = gsap.timeline({ paused: true });
+      // 0.0–1.3  Jai Gurudev: chakra blooms with the temple bell
+      tl.fromTo("#hk-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0.05);
+      tl.fromTo("#hk-ringsvg", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 1.1, ease: "expo.out", transformOrigin: "50% 50%" }, 0.08);
+      tl.fromTo("#hk-kundsvg", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", transformOrigin: "50% 50%" }, 0.25);
+      tl.fromTo("#hk-ringrot", { rotation: -12 }, { rotation: 30, duration: 9.76, ease: "none", transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#hk-jai", { opacity: 0, filter: "blur(10px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.to("#hk-jai", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 1.18);
+      // 1.3–2.3  serpents coil in as he asks the question
+      tl.fromTo("#hk-snakeLsvg", { opacity: 0, rotation: 70 }, { opacity: 1, rotation: 0, duration: 1.0, ease: "power3.out", transformOrigin: "50% 50%" }, 1.32);
+      tl.fromTo("#hk-snakeRsvg", { opacity: 0, rotation: -70 }, { opacity: 1, rotation: 0, duration: 1.0, ease: "power3.out", transformOrigin: "50% 50%" }, 1.32);
+      // 2.37 / 2.49 / 2.83  KAAL · SARP · DOSH land on the spoken words
+      [["#hk-w1", 2.33], ["#hk-w2", 2.47], ["#hk-w3", 2.8]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, scale: 1.7, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, t);
+      });
+      tl.to("#hk-glow", { scale: 1.18, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 2.33);
+      // 3.5  KUNDALI KA SACH
+      tl.fromTo("#hk-sub", { opacity: 0, scale: 1.12, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 3.5);
+      // 5.85  "prabhavit" — a crimson shock-wave from the chart
+      tl.fromTo("#hk-wave", { opacity: 0.0, scale: 0.75 }, { opacity: 0.9, scale: 0.9, duration: 0.12, ease: "none" }, 5.8);
+      tl.to("#hk-wave", { opacity: 0, scale: 1.45, duration: 0.85, ease: "power2.out" }, 5.92);
+      // 7.1 → 9.76  zoom through the chakra: its kundali becomes the next scene's chart
+      tl.to(["#hk-title", "#hk-sub"], { opacity: 0, filter: "blur(10px)", y: 30, duration: 0.35, ease: "power2.in" }, 9.2);
+      tl.to(["#hk-snakeLsvg", "#hk-snakeRsvg", "#hk-ringsvg"], { opacity: 0, scale: 1.5, duration: 0.55, ease: "power3.in", transformOrigin: "50% 50%" }, 9.2);
+      tl.to("#hk-kundsvg", { scale: 2.45, opacity: 0, duration: 0.56, ease: "power3.in", transformOrigin: "50% 50%" }, 9.2);
+      tl.to("#hk-glow", { opacity: 0.3, duration: 0.5 }, 9.2);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

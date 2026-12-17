@@ -1,0 +1,35 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# HyperFrames caches, media index & preview state
+.hyperframes/
+.media/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+snapshots/
+
+# Source inputs, downloaded references & rendered outputs
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Heavy video footage & generated intermediates (keep small SFX, fonts, graphics, and example compositions)
+assets/footage/
+renders/
+pipeline/work/
+*.mp4
+*.MP4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+
+# Logs & OS junk
+*.log
+.DS_Store

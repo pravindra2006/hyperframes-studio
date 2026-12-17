@@ -1,0 +1,706 @@
+# Jyotish Reel Playbook — 9:16 Split-Screen Architecture
+
+A complete, reproducible record of how `final_9x16.mp4` was made: every tool, command, number,
+timing, design token, and every bug hit along the way with its fix. Written so another agent (Antigravity or
+any coding agent) or an editor can rebuild this reel exactly, or make the next one at the same level.
+
+> **How to use this with another agent:** give it this file plus the `reel_project/` folder. Section 20 has a
+> ready-to-paste prompt for a new video. Every script mentioned lives in `reel_project/pipeline/scripts/`.
+
+---
+
+## Table of contents
+
+1. Deliverable specs
+2. Toolchain and versions
+3. Folder layout
+4. Pipeline overview (order of operations)
+5. Step 1: Source analysis (audio, silence, envelope, Whisper DTW, eye-contact)
+6. Step 2: The cut (EDL), with every keep/cut decision
+7. Step 3: Speaker feed (crop geometry + colour grade)
+8. Step 4: 9:16 layout, z-order, seam, safe zones
+9. Step 5: Camera motion (punch-ins), every keyframe
+10. Step 6: Motion graphics, scene by scene
+11. Step 7: B-roll atmosphere overlays
+12. Step 8: Hinglish captions (algorithm + style)
+13. Step 9: Brand outro (logo)
+14. Step 10: Audio (dialogue chain, synthesized music, SFX map, ducking, mastering)
+15. Step 11: Render and mux (1080p and 4K)
+16. Step 12: QA checklist and measured results
+17. Bugs hit and their fixes (read this before building)
+18. Design tokens
+19. Making the next reel: what to change
+20. Ready prompt for Antigravity / another agent
+
+---
+
+## 1. Deliverable specs
+
+| Property | Value |
+|---|---|
+| File (1080p) | `output/final_9x16.mp4` |
+| File (4K) | `output/final_9x16_4k.mp4` |
+| Canvas | 1080×1920 (9:16); 4K = 2160×3840 via 2× device-pixel-ratio supersampling |
+| Frame rate | 50 fps (source is 25 fps → every source frame shown exactly twice, zero judder; graphics get true 50 fps) |
+| Duration | 68.40 s (speech ends 63.38 s; 5 s of CTA hold + brand outro) |
+| Video codec | H.264 High, yuv420p, CRF 16-ish ("delivery" quality), keyframe every 2 s, `+faststart` |
+| Audio | AAC-LC 320 kb/s, 48 kHz stereo |
+| Loudness | **-14.0 LUFS integrated, -1.2 dBTP true peak**, LRA 3.4 LU, zero clipped samples |
+| Source | `raw.mp4`: 3840×2160, 25 fps, 128.16 s, PCM 48 kHz stereo (lav mic, dual-mono) |
+
+---
+
+## 2. Toolchain and versions
+
+| Tool | Version / detail | Used for |
+|---|---|---|
+| FFmpeg / FFprobe | system `/usr/bin/ffmpeg` (Arch) | cutting, crop, grade, analysis, audio chain, mux |
+| whisper.cpp | `whisper-cpp 1.9.5` from pacman → `/usr/bin/whisper-cli` | Hindi transcription with DTW word timestamps |
+| Whisper model | `ggml-medium.bin` (multilingual medium) in `~/.cache/hyperframes/whisper/models/` | `-l hi` |
+| HyperFrames CLI | `0.10.46` (`npx hyperframes`) | HTML→video composition, lint/check, snapshot, render |
+| GSAP | `3.15.0` from jsdelivr | all animation timelines |
+| Python | 3.14 + numpy 2.5 (no scipy) | EDL, dialogue assembly, music synthesis, captions, mix |
+| Fonts | Montserrat (bundled with HyperFrames), Playfair Display (bundled), Noto Sans Devanagari Bold/Black (copied from `/usr/share/fonts/noto/` into `assets/fonts/`) | captions/titles, "?" glyph, Hindi labels |
+| SFX | HyperFrames bundled Pixabay set (copied to `pipeline/sfx/`, commercial use OK, see `CREDITS.md`) | whooshes, impacts, pops, notification |
+
+Install notes (Arch/Omarchy):
+- `sudo pacman -S whisper-cpp` (run in your own terminal; `sudo` cannot prompt inside an agent shell).
+- The first `npx hyperframes transcribe --model medium` downloads `ggml-medium.bin` (~1.5 GB).
+- `/tmp` on this machine is RAM-backed (tmpfs). Keep big intermediates on `/home`.
+
+---
+
+## 3. Folder layout
+
+```
+project/
+├── raw.mp4                 # raw 4K source (never modified)
+├── logo.png                            # brand logo (2080×756 RGBA)
+├── final_9x16.mp4      # 1080×1920 deliverable
+├── final_9x16_4k.mp4   # 2160×3840 deliverable
+└── reel_project/                       # editable HyperFrames project
+    ├── index.html                      # root composition: layout, video, punch-ins, scene hosts, audio
+    ├── compositions/
+    │   ├── bg.html        # cosmic stage: gradient, aura, rotating chakra watermark, stars+embers canvas
+    │   ├── hook.html      # 0–9.76 s   chakra + serpents + KAAL SARP DOSH title
+    │   ├── def.html       # 9.76–22.12 kundali chart, Rahu/Ketu, 7 grah, "ek andekha pehlu"
+    │   ├── psych.html     # 22.12–39.12 RAHU vs KETU cards
+    │   ├── present.html   # 39.12–46.88 pendulum PAST/PRESENT/FUTURE
+    │   ├── impact.html    # 46.88–55.52 CAREER/VYAPAR/RISHTE/LAKSHYA cards
+    │   ├── cta.html       # 55.52–64.82 Kaal Sarp Dosh? → comment UPAAY → DM badge
+    │   ├── outro.html     # 63.90–68.40 speaker dissolves, logo bloom, fade to night
+    │   ├── broll.html     # full length: 3 atmospheric overlays on the speaker feed
+    │   └── captions.html  # GENERATED by pipeline/scripts/gen_captions.py — do not hand-edit
+    ├── assets/
+    │   ├── speaker.mp4        # cut+cropped+graded feed (currently 2160×2120 4K version)
+    │   ├── speaker_1080.mp4   # same at 1080×1060
+    │   ├── master_mix.wav     # final mastered audio (68.4 s)
+    │   ├── logo.png
+    │   └── fonts/NotoSansDevanagari-{Bold,Black}.ttf
+    ├── pipeline/
+    │   ├── scripts/
+    │   │   ├── analyze.sh         # Step 1: audio extract, silencedetect, contact sheet, whisper (full + chunks)
+    │   │   ├── envelope.py        # Step 1: 25 ms loudness envelope → exact speech regions
+    │   │   ├── edl.py             # Step 2: cut list + Romanized word map → edl.json, words.json
+    │   │   ├── render_speaker.py  # Step 3: speaker.mp4 (1080 or 4k)
+    │   │   ├── dialogue.py        # Step 10a: dialogue assembly with crossfades → dialogue_raw.wav
+    │   │   ├── music.py           # Step 10b: synthesized tanpura/pad bed + temple bell
+    │   │   ├── mix.py             # Step 10c: dialogue chain + ducked bed + SFX + 2-pass loudnorm
+    │   │   └── gen_captions.py    # Step 8: words.json → compositions/captions.html
+    │   ├── work/                  # analysis outputs (wav, whisper json, edl.json, words.json, env.json)
+    │   └── sfx/                   # bundled SFX copies + CREDITS.md
+    ├── renders/                   # raw HyperFrames renders (before audio remux)
+    └── PLAYBOOK.md                # this file
+```
+
+---
+
+## 4. Pipeline overview (exact order)
+
+```
+ raw 4K MP4
+    │
+    ├─(1) analyze.sh ─────────► audio48.wav, audio16.wav, silences, contact sheet, dtw2.json, chunks/*.json
+    ├─(1) envelope.py ────────► speech regions at 25 ms resolution
+    │        + frame contact sheets around every candidate cut (eye contact / posture)
+    ├─(2) edl.py ─────────────► edl.json (pieces, src→out mapping), words.json (Romanized words on OUTPUT timeline)
+    ├─(3) render_speaker.py ──► assets/speaker.mp4 (cut + crop + grade, video only)
+    ├─(10a) dialogue.py ──────► dialogue_raw.wav (same cut, 80 ms equal-power crossfades)
+    ├─(10b) music.py ─────────► bgm.wav, bell.wav
+    ├─(10c) mix.py ───────────► dialogue_proc.wav, assets/master_mix.wav (-14 LUFS)
+    ├─(8) gen_captions.py ────► compositions/captions.html  (needs words.json + dialogue_proc.wav)
+    ├─(4–9) hand-written HTML compositions (index.html + compositions/*.html)
+    ├─ hyperframes check  →  snapshot review  →  fix  →  repeat
+    ├─(11) hyperframes render (1080p or --resolution portrait-4k) → renders/*.mp4
+    └─(11) ffmpeg remux: video stream copy + master_mix.wav → AAC → final MP4
+```
+
+Rule: video and audio are cut from the **same** `edl.json`, so they can never drift. Output time is the sum of
+kept piece lengths; every piece boundary is snapped to the 25 fps source frame grid (multiples of 0.04 s).
+
+---
+
+## 5. Step 1: Source analysis
+
+### 5.1 Audio extraction
+```
+ffmpeg -i raw.mp4 -vn -map 0:a:0 -c:a pcm_s16le -ar 48000 audio48.wav
+ffmpeg -i audio48.wav -ac 1 -ar 16000 audio16.wav          # whisper input
+```
+L−R difference is −49.6 dB RMS → effectively dual-mono; the dialogue is built as mono `(L+R)/2`.
+
+### 5.2 Silence detection (first pass)
+`silencedetect=noise=-38dB:d=0.35` on audio48. Used to find long pauses and the pre-roll noise.
+
+### 5.3 Loudness envelope (precise pass), `envelope.py`
+- 25 ms RMS bins, threshold **-38 dBFS**, gaps < 150 ms merged, regions < 75 ms dropped.
+- Real speech peaks at -7 to -10 dBFS; room noise/rustle sits at -28 to -32 dBFS (that is how crew noise,
+  chair creaks and the 124.8 s / 126.9 s blips were identified as non-speech).
+- Key regions found (source seconds): `7.075–7.950` (Jai Gurudev), `9.025–10.950`, `11.525–14.675`,
+  `15.375–17.850`, `23.175–29.850`, `30.850–35.750`, `42.300–58.925`, `63.350–70.675`, `74.775–83.000`,
+  `83.700–87.550`, `87.800–88.875` (fumbled CTA attempt), `90.6–103.4` (fumble + crew talk),
+  `104.5–117.4` (first retake, slow + crew), `119.800–123.300` (clean retake).
+
+### 5.4 Transcription with word timing
+whisper.cpp's default word timestamps were **wrong** (it stamped "Jai Gurudev" at 0.0 s; real onset 7.08 s).
+The fix is DTW token alignment, which **requires flash attention off**:
+```
+whisper-cli -m ggml-medium.bin -f audio16.wav -l hi -dtw medium -nfa -ojf -of dtw2 -t 10
+```
+- `-ojf` writes full JSON with per-token `t_dtw` (centiseconds).
+- Without `-nfa` the log says `dtw_token_timestamps is not supported with flash_attn - disabling`.
+- Tokens are grouped into words: a token starting with a space begins a new word.
+- **Measured DTW lag:** a word's first-token `t_dtw` is ~0.10–0.35 s *after* the real onset, so
+  `word.start = max(region_onset, first_token_t − 0.15)`; the first word of a region snaps to the measured onset.
+  `word.end = min(next.start, last_token_t + 0.05)`.
+- Whisper garbled 63–71 s on the full pass ("अब जब जब अपने वरतमान…"). **Re-transcribing each problem region in
+  isolation** (chunks at 5.0, 62.4, 82.8, 104.0, 117.5 s) recovered the real sentence:
+  "Ab zara sochiye, jo vyakti kabhi bhavishya ki chinta mein aur kabhi ateet ki yaadon mein uljha rahega, woh
+  apne vartaman par dhyan kaise dega?" Chunk timestamps get the chunk offset added back.
+
+### 5.5 Devanagari → Hinglish word map (in `edl.py`, `REGIONS`)
+Whisper output is Devanagari (often misspelled). Each region gives a `|`-separated Romanized list **aligned 1:1**
+with Whisper's words:
+- `"~"` or `"~xyz"` = merge into the previous word (Whisper split one word: `जो तिष्य` → `Jyotish ~`).
+- `"kis_tarah"` = one Whisper word that is really two words; time is split evenly.
+- An `assert` fails if counts don't match, which forces a careful re-read.
+Examples of fixes: `तर्भावित → prabhavit`, `दुस्टी कौन → drishtikon`, `लज → ulajh`, `डाइट पोछ → direct pahunch`,
+`दियेम → DM`.
+
+### 5.6 Eye contact / posture checks
+Contact sheets around every cut, cropped to the face (2 fps or 4 fps):
+```
+ffmpeg -ss <t> -t 6 -i SRC -vf "fps=2,crop=1400:1100:1220:150,scale=280:-1,drawtext=text='%{pts\:hms\:<t>}':x=4:y=4:fontsize=16:fontcolor=yellow,tile=6x2" -frames:v 1 cs.jpg
+```
+Findings: the Namaste starts at ~7.0 s; the 119.8 s retake is fully camera-facing; after the last word he sits
+calmly facing camera until ~125.0 s, then his gaze drifts left (so the outro hold stops at 125.0 s).
+
+---
+
+## 6. Step 2: The cut (EDL)
+
+### 6.1 Kept pieces (`edl.py` `PIECES`), all frame-snapped to 25 fps
+
+| # | Source in → out (s) | Output in → out (s) | Content | Why these exact edges |
+|---|---|---|---|---|
+| 1 | 6.96 → 8.16 | 0.00 → 1.20 | Namaste + "Jai Gurudev" | starts on the hands joining; ends 0.2 s after offset 7.95 |
+| 2 | 8.88 → 11.12 | 1.20 → 3.44 | "Kya aapki kundali mein bhi Kaal Sarp Dosh hai?" | 1.07 s pause after "Jai Gurudev" cut to 0.32 s |
+| 3 | 11.40 → 14.88 | 3.44 → 6.92 | "Aur kya aap jaante hain … prabhavit kar sakta hai?" | 0.58 s pause → ~0.40 s |
+| 4 | 15.20 → 18.04 | 6.92 → 9.76 | "To chaliye, pehle iski hum paribhasha samjhenge." | 0.70 s pause → 0.33 s |
+| 5 | 23.00 → 30.04 | 9.76 → 16.80 | "Jab kundali mein Rahu aur Ketu … kaha jaata hai." | removes the 4.7 s dead pause before |
+| 6 | 30.64 → 35.96 | 16.80 → 22.12 | "Lekin aaj main aapko … dhyan nahi diya hoga." | 1.0 s pause → 0.40 s |
+| 7 | 42.12 → 59.12 | 22.12 → 39.12 | "Jyotish drishtikon se … uljha reh sakta hai." | one continuous take, kept whole |
+| 8 | 63.16 → 70.92 | 39.12 → 46.88 | "Ab zara sochiye … vartaman par dhyan kaise dega?" | |
+| 9 | 74.60 → 83.24 | 46.88 → 55.52 | "Aur jab vartaman … kaam kaise kar payega?" | |
+| 10 | 83.52 → 87.68 | 55.52 → 59.68 | "Yadi aapki kundali mein Kaal Sarp Dosh hai aur aap iske upaay jaanna chahte hain," | stops **before** the fumbled CTA attempt |
+| 11 | 119.60 → 125.00 | 59.68 → 65.08 | "To comment karein UPAAY, remedy aapke DM mein direct pahunch jayegi." + calm hold | clean retake; hold ends before gaze drifts |
+
+Output speech length 65.08 s; the outro graphics run to 68.40 s.
+
+### 6.2 Removed and why
+- 0.00–6.96: setup noise, throat clearing, pre-roll blips (0.5 s, 2.0 s, 5.3 s, 6.0 s at -20 to -32 dB).
+- 18.04–23.00, 35.96–42.12, 59.12–63.16, 70.92–74.60: long dead pauses (4–6 s each).
+- 87.68–119.60: fumbled CTA take, off-camera crew discussion, and slow first retake (104.5–113.2).
+- 125.00–128.16: gaze drifts off camera + room-noise blips; no speech.
+
+### 6.3 Where the baseline brief was wrong (verified, then corrected)
+- The clean retake is **119.8–123.3 s**, not 1:59.5–2:05.0.
+- "Jai Gurudev" really starts at **7.08 s**; the noise at 5.3 s is not speech.
+- Piece 10 must end at **87.68 s** ("…chahte hain,"); the original continues into a fumbled CTA.
+
+### 6.4 Hiding jump cuts
+Pieces 1→2→3→4, 5→6, 9→10 and 10→11 are jump cuts inside one camera take. Each is hidden by an **instant
+scale change** on the speaker at the exact cut frame (alternating ~1.00 ↔ 1.08–1.10), see §9. Audio at each cut
+is an 80 ms equal-power crossfade (§14.1), so the breath/room tone never clicks.
+
+---
+
+## 7. Step 3: Speaker feed (`render_speaker.py`)
+
+### 7.1 Crop geometry
+- Speaker panel on canvas: x 0–1080, **y 860–1920** (1080×1060).
+- Source crop: **2200×2160 at x=780, y=0** (full source height). Face centre in source ≈ x 1880, y 800.
+  Full height is used deliberately so his head-top lands at canvas y≈1030 and the captions (y 896–1006)
+  sit **above** his head, over the Om backdrop, never over the face.
+- 1080p: scale to 1080×1060 (lanczos). 4K: scale to 2160×2120 (almost 1:1 with the source, so real 4K detail).
+
+### 7.2 Colour grade chain (FFmpeg, in order)
+```
+eq=contrast=1.07:saturation=0.97:gamma=0.97
+colorbalance=rs=0.05:gs=-0.01:bs=-0.02:rm=0.015:bm=-0.025:rh=0.0:bh=-0.015
+curves=master='0/0 0.06/0.04 0.25/0.22 0.5/0.5 0.78/0.80 1/0.98'
+vignette=angle=0.55
+unsharp=5:5:0.5            (4K: unsharp=7:7:0.45)
+```
+| Filter | Intent |
+|---|---|
+| `eq` contrast 1.07, gamma 0.97, sat 0.97 | richer contrast without pushing the already-saturated red wall into clipping |
+| `colorbalance` rs +0.05, bs −0.02 | deep crimson shadows; rm/bm keep skin warm; bh −0.015 warms highlights |
+| `curves` S-curve | crushes blacks slightly (0.06→0.04), lifts upper mids (0.78→0.80), soft highlight roll-off (1→0.98) |
+| `vignette` 0.55 | subtle radial focus on the face |
+| `unsharp` | gentle sharpening after the downscale |
+
+Encode: `libx264 -preset slow -crf 14 (1080) / 15 (4K) -g 25 -pix_fmt yuv420p -movflags +faststart`, no audio.
+`-g 25` (keyframe every second) keeps the browser's seeking frame-accurate during render.
+
+---
+
+## 8. Step 4: Layout, z-order, seam, safe zones
+
+### 8.1 Zones
+| Zone | y range | Content |
+|---|---|---|
+| Cosmic stage | 0–860 | all motion graphics (text kept ≥ y 288 for platform top bars) |
+| Seam | ~860–1030 | video dissolves into the cosmos (alpha mask), captions live here |
+| Speaker feed | 860–1920 | graded studio shot with the red Om backdrop |
+
+### 8.2 Z-order (root `index.html`)
+| z | Layer |
+|---|---|
+| 1 | `bg` scene (cosmos, full frame) |
+| 2 | `#cam-wrap > #cam > video#speaker` |
+| 3 | `broll` scene (overlays on the feed) |
+| 4 | `#seam` soft crimson tint (y 820–1060, max 0.38 alpha) |
+| 5 | graphics scenes (hook / def / psych / present / impact / cta, sequential on one track) |
+| 6 | `#frame-vignette` (radial, edges to rgba(5,2,10,0.42)) then `outro` scene (DOM order puts outro above) |
+| 7 | `captions` |
+| — | `audio#master-mix` (preview only; final audio is remuxed, §15) |
+
+### 8.3 The seam (how top and bottom become one world)
+- `#cam-wrap` has a CSS alpha mask: `linear-gradient(to bottom, transparent 0px, rgba(0,0,0,.55) 70px, #000 170px)`.
+  The top 170 px of the footage fades into whatever is behind it.
+- Behind it, `bg.html`'s `#bg-base` is **full-frame 1920 px** with stops
+  `#090614 0% → #120a26 21% → #1a0b2e 38% → #2c0a22 47% → #4a0a1c 57% → #2a0a22 70% → #160a26 84% → #0b0616 100%`,
+  so it turns crimson exactly where the red wall begins (57% ≈ y 1094).
+- The B-roll layers carry the same mask, or they show a hard edge at y 860.
+
+### 8.4 Safe zones (checked with `hyperframes check`)
+- Captions: max width 780 px, centred (x ≈150–930): clear of the right 140 px rail and the bottom 260 px.
+- Cards: x 60–940 (two 432 px columns, 16 px gap). Hook title 86 px so it fits ~768 px.
+- Text never above y 288 (platform search/status bar). Decorative watermark is allowed there.
+
+---
+
+## 9. Step 5: Camera motion (punch-ins), `index.html` root timeline
+
+`#cam` scales around `transform-origin: 50% 37%` (the face). `set` = instant change at a cut (hides the jump);
+`ease` = smooth move. Times are output seconds.
+
+| t | Action | Scale | Duration / ease | Beat |
+|---|---|---|---|---|
+| 0.00 | set → ease | 1.00 → 1.04 | 1.18 s sine.inOut | slow push on Namaste |
+| 1.20 | set | 1.08 | — | cut |
+| 2.30 | ease | 1.14 | 0.38 s power3.out | "KAAL SARP DOSH" |
+| 3.44 | set → ease | 1.00 → 1.03 | 3.3 s sine.inOut | cut |
+| 6.92 | set | 1.09 | — | cut |
+| 8.50 | ease | 1.06 | 1.2 s sine.inOut | |
+| 9.76 | set → ease | 1.00 → 1.05 | 6.9 s sine.inOut | definition |
+| 16.80 | set | 1.10 | — | "Lekin aaj…" |
+| 19.60 | ease | 1.05 | 2.4 s sine.inOut | |
+| 22.12 | set | 1.00 | — | |
+| 23.90 | ease | 1.06 | 0.6 s power2.inOut | "RAHU" |
+| 27.22 | ease | 1.11 | 0.42 s power3.out | "bhavishya ki chintaon" |
+| 31.60 | ease | 1.03 | 0.9 s | |
+| 32.62 | ease | 1.07 | 0.55 s | "KETU" |
+| 34.90 | ease | 1.11 | 0.42 s power3.out | "ateet" |
+| 38.20 | ease | 1.04 | 0.9 s | |
+| 39.12 | set | 1.03 | — | cut |
+| 39.28 | ease | **1.14** | 0.45 s power3.out | "Ab zara sochiye" (strongest punch) |
+| 41.00 | ease | 1.06 | 1.1 s | |
+| 45.32 | ease | 1.12 | 0.42 s power3.out | "vartaman" |
+| 46.88 | set | 1.00 | — | |
+| 49.30 | ease | 1.04 | 0.5 s | career |
+| 52.60 | ease | 1.08 | 0.5 s | lakshyon |
+| 54.30 | ease | 1.12 | 0.42 s power3.out | "kaam kaise kar payega?" |
+| 55.52 | set → ease | 1.02 → 1.06 | 4.0 s sine.inOut | CTA setup |
+| 59.68 | set | 1.00 | — | cut to retake |
+| 60.52 | ease | 1.10 | 0.42 s power3.out | "UPAAY" |
+| 62.20 | ease | 1.06 | 0.8 s | |
+| 63.40 | ease | 1.08 | 0.8 s sine.inOut | |
+| 64.20 | ease + fade | 1.13, `#cam-wrap` opacity 1→0 | 0.88 s sine.in / sine.inOut | dissolve into outro |
+
+---
+
+## 10. Step 6: Motion graphics, scene by scene
+
+General rules used everywhere:
+- Each scene is a `<template>` sub-composition with one paused GSAP timeline registered as
+  `window.__timelines["<id>"]`. Scene-local time = `abs − sceneStart` (helper `T(abs)` in each file), so the
+  tables below use **absolute output seconds**.
+- Arrivals: `expo.out` / `power3.out`, 0.3–0.7 s; exits 0.2–0.25 s `power2.in`/`power3.in` with
+  `blur(8–10px)`. Pops: `back.out(1.5–2)`. Nothing loops forever; continuous motion is a single long linear tween.
+- Gold text = CSS `linear-gradient(180deg,#fff4c8,#ffd24a 38%,#ffb800 58%,#c57a00)` with `background-clip:text`,
+  glow via `filter: drop-shadow(...)` on the parent (text-shadow does not work on clipped text).
+- **Never** use GSAP `svgOrigin` on groups inside a viewBox that starts at negative coordinates, and never tween
+  `letterSpacing` (§17).
+
+### 10.0 Background (`bg.html`, 0–68.4 s)
+- `#bg-base` full-frame gradient (§8.3) + three radial nebula glows (purple top, crimson left, violet right).
+- `#bg-aura`: 900×860 radial gold→orange→crimson glow; opacity 0.35→1 (0–2.4 s), 0.6 at 9.5 s, 0.85 at 39 s,
+  0.6 at 47 s, 1.0 at 59.5 s, 0.55 at 64.3 s.
+- `#bg-wm`: Vedic chakra watermark built in SVG (circles r 480/452/360/330/205/190, 12 rashi spokes,
+  27 nakshatra beads, 36 lotus petals, centre North-Indian kundali), opacity 0.11, rotates 0→38° linearly over
+  the whole film.
+- Canvas (seeded PRNG, drawn from time on `hf-seek`): 190 twinkling stars + 64 rising embers
+  (14–52 px/s, sway 8–34 px, radial gradient hsla(28–50,100%,72%), additive blend, faded near edges).
+
+### 10.1 Hook (`hook.html`, 0–9.76 s)
+Chakra centred at (540, 420), 500×500; each layer is its own SVG (`hk-ringsvg`, `hk-kundsvg`, `hk-snakeLsvg`,
+`hk-snakeRsvg`) animated as an HTML element with `transformOrigin: "50% 50%"`.
+| t | Event |
+|---|---|
+| 0.05 | gold glow blooms (scale 0.6→1, 1.4 s) |
+| 0.08 | ring scales 0.82→1 (expo.out 1.1 s); ring wrapper rotates −12°→30° over 9.76 s |
+| 0.10 | "॥ जय गुरुदेव ॥" (Noto Devanagari 76 px, #ffd98a) at y 606, blur-in 0.45 s; out at 1.18 s |
+| 0.25 | inner kundali scales 0.5→1 |
+| 1.32 | twin serpents coil in (rotation ±70°→0, 1.0 s power3.out) |
+| 2.33 / 2.47 / 2.80 | **KAAL / SARP / DOSH** each lands on its spoken word: scale 1.7→1, blur 14→0, 0.32 s expo.out; glow pulses |
+| 3.50 | "◆ KUNDALI KA SACH ◆" (32 px, letter-spacing .3em) blur+scale in |
+| 5.80 | crimson shock-wave ring on "prabhavit" (scale 0.75→1.45, fades) |
+| 9.20 | zoom-through: title/sub blur out; ring+serpents scale 1.5 and fade; kundali scales ×2.45 (becomes the next chart) |
+
+Serpent construction (JS): 90 points along an arc θ −78°→−262°, radius 226 + 13·sin(5πu), body width
+13·(1−u)^0.7 + 1.2 (tapered), filled with a vertical gold→bronze gradient, scale dots along the spine,
+a bezier head with a red eye and forked tongue; the right serpent is the mirror.
+
+### 10.2 Definition (`def.html`, 9.76–22.12 s)
+North-Indian kundali: SVG viewBox 480, displayed 450×450 at (315, 238). House centres (viewBox units):
+H1 (240,120) top diamond, H2 (120,40), H3 (40,120), H4 (120,240), H5 (40,360), H6 (120,440), H7 (240,360).
+| t | Event |
+|---|---|
+| 9.76 | chart wrapper scales 0.42→1 (continuity from the hook's kundali) |
+| 9.82–11.15 | lines draw via `strokeDashoffset 1→0` with `pathLength=1`: outer square, both diagonals, inner diamond |
+| 10.98 | **रा RAHU** node pops at H1 (crimson radial orb, gold stroke, `back.out(1.6)`) |
+| 11.42 | **के KETU** node pops at H7 |
+| 11.90 | glowing Rahu–Ketu axis draws (crimson-gold gradient) |
+| 12.30 | left half shades gold (`rgba(255,184,0,.16)`) on "ek taraf" |
+| 13.10 + i·0.15 | seven grah orbs pop into H2–H6: सू चं (H2), मं (H3), बु गु (H4), शु (H5), श (H6) |
+| 15.15 | banner "7 GRAH EK TARAF **= KAAL SARP DOSH**" (36 px, gold half) |
+| 17.05 | chart recedes (scale 0.7, opacity 0.22, blur 3px) on "Lekin…" |
+| 17.40 | eye opens (scaleY 0.05→1); pupil dilates on "pehlu" (18.55) |
+| 18.60 | "EK ANDEKHA PEHLU" (62 px gold) |
+| 20.10 | "JIS PAR KABHI DHYAN NAHI DIYA" (28 px) |
+| 21.90 | everything blurs out |
+
+### 10.3 Rahu vs Ketu (`psych.html`, 22.12–39.12 s)
+Cards 432×400 at x 60 and 508, y 360; dark glass `linear-gradient(160deg, rgba(48,18,70,.86), rgba(16,6,28,.9))`,
+2.5 px gold border `rgba(255,190,60,.75)`, radius 30, gold outer glow.
+| t | Event |
+|---|---|
+| 22.30 | header "◆ JYOTISH DRISHTIKON ◆" |
+| 23.88 | **RAHU** card slides from left (x −560→0, blur 10→0, 0.6 s expo.out); compass needle swings with elastic |
+| 27.24 / 28.62 / 30.04 | items: Bhavishya ki Chinta / Anishchitata / Mahatvakanksha (each on its spoken word) |
+| 32.30 | Rahu card steps back (opacity 0.45, scale 0.96) |
+| 32.60 | **KETU** card slides from right; hourglass sand drains over 4.5 s |
+| 34.92 / 36.22 / 37.54 | Ateet ki Ghatnayein / Purani Yaadein / Anubhav |
+| 38.00 | both cards full; 38.88 they split apart and blur out |
+Sub-labels in Devanagari: "राहु · भविष्य", "केतु · अतीत" (28 px).
+
+### 10.4 Present-moment dilemma (`present.html`, 39.12–46.88 s)
+Header "AB ZARA **SOCHIYE...**" (62 px, word-by-word at 39.28 / 39.58 / 39.85). Timeline line y 648 x 190–890
+(violet→gold→rose gradient); nodes PAST (x 280, violet), PRESENT (x 540, gold ring), FUTURE (x 800, rose) with
+Devanagari labels अतीत / वर्तमान / भविष्य. Pendulum pivot (540, 396), rod to 566, gold bob r 22.
+Rotation keyframes (positive = bob swings left/PAST):
+`0→14° (40.3) → −12° (40.9) → −48° FUTURE on "bhavishya" (41.22, FUTURE node glows) → −40° (41.75) →
++48° PAST on "ateet" (43.15, PAST glows) → −36 / +30 / −24 / +18 / −12 / +7 (44.05→46.35, restless, never rests)`.
+45.33: PRESENT ring pulses (×1.18, 4 beats); 45.82: centre dot is replaced by a glowing "?" (Playfair Display
+900); 46.66 scene blurs out.
+
+### 10.5 Life impact (`impact.html`, 46.88–55.52 s)
+Header "**VARTAMAN** PAR DHYAN NAHI?" (40 px) at 47.3. Four 432×170 cards (2×2 at x 60/508, y 384/578), copper
+glass gradient, custom SVG icons (briefcase, bar chart with trend line, heart, target with arrow):
+CAREER करियर (49.32), VYAPAR व्यापार (50.22), RISHTE रिश्ते (51.12), LAKSHYA लक्ष्य (52.64), each
+`scale .55→1, back.out(1.5)` on its spoken word. 54.30 "kaam kaise kar payega?": red borders glow, red "?"
+badges pop, cards shake ±6 px ×3; 55.28 cards fly apart.
+
+### 10.6 CTA (`cta.html`, 55.52–64.82 s)
+| t | Event |
+|---|---|
+| 55.62 | Om emblem (gold ring with 24 ticks + 12 beads, "ॐ" 120 px) blooms; rotates 90° over the scene |
+| 56.72 | "KAAL SARP DOSH?" (64 px gold) |
+| 58.35 | "**UPAAY** JAANNA CHAHTE HAIN?" |
+| 59.62 | emblem shrinks to the top (y −180, scale .46) |
+| 60.05 | "COMMENT KAREIN" label; 60.08 white/gold comment pill (840×128, radius 64) springs in |
+| 60.55 + i·0.09 | "UPAAY" typed letter by letter; caret moves `[0,52,100,150,199,250]` px; blinks then hides at 61.42 |
+| 60.75–61.42 | hand cursor slides to the send button (dx 43, dy −244) and taps (scale .86) at 61.42; pill flashes glow |
+| 62.22 | badge "✈ DIRECT REMEDY IN **DM**" (780×112) springs up; 62.95 one shine sweep |
+| 64.12–64.76 | emblem, label, pill, badge lift 40 px and blur away, staggered top→bottom |
+
+---
+
+## 11. Step 7: B-roll atmosphere (`broll.html`)
+No stock footage; generated overlays on the speaker panel (masked like the feed):
+| Window (s) | Moment | Layers |
+|---|---|---|
+| 27.15–29.30 | "bhavishya ki chintaon, anishchitataon" | dark radial vignette (face clear) + gold/orange/violet nebula (`mix-blend-mode: screen`, 0.85) + ember burst canvas |
+| 34.85–37.00 | "ateet ki ghatnaon, purani yaadon" | sepia "memory" tint (`mix-blend-mode: color`, #8a6a42 @ 0.42) + warm light leaks (screen) + vignette |
+| 49.25–52.50 | "career, vyapar, rishton" | same as the first moment |
+In/out 0.25 / 0.30 s. Embers: 90 particles, 40–130 px/s, intensity is a smoothstep of time, and particles near
+the face (x 540 ± 260) are dimmed so the face stays clean.
+
+---
+
+## 12. Step 8: Hinglish captions (`gen_captions.py` → `captions.html`)
+
+### 12.1 Grouping algorithm
+1. Words come from `words.json` (output timeline).
+2. **Onset snapping:** each word start is moved back to a measured speech onset (from `dialogue_proc.wav`,
+   10 ms bins, −38 dB, ≥120 ms silence before) if one lies within 0.25 s before it.
+3. Break a group at: punctuation (`, . ?`), a gap ≥ 0.15 s, 4 words, or > 18 characters.
+4. Keep together: KAAL SARP DOSH (break *before* "Kaal" if the phrase won't fit), SAAT GRAH, EK TARAF, JAI GURUDEV.
+5. Merge one-word orphans (≤ 6 chars) into a neighbour when the gap < 0.5 s and the result ≤ 24 chars, never
+   across a comma, and never merge **UPAAY** (it is the payoff, it stands alone).
+6. Group shows from `firstWord.start − 0.06` until the next group's start, or `lastWord.end + 0.45`.
+Result: 70 groups.
+
+### 12.2 Style
+- Montserrat 800, uppercase, letter-spacing .01em, size fitted per group: start 76 px, step −2 until
+  `chars × 0.70 × size × 1.08 ≤ 780` (min 50).
+- Position: full-width flex row, top 896 px, height 110 px (centre ≈ y 951).
+- White `#fff`, outline `-webkit-text-stroke: .15em #14051f` with `paint-order: stroke fill`, shadows
+  `0 .07em .12em rgba(0,0,0,.85), 0 0 .5em rgba(0,0,0,.45)`.
+- Karaoke: upcoming words `#cfc4e0`, turn `#fff` on their start (0.08 s).
+- **Power words** (gold `#ffb800` + pop 1.0→1.12→1.07 and an orange glow): KAAL, SARP, DOSH, RAHU, KETU,
+  BHAVISHYA, ATEET, VARTAMAN, CAREER, VYAPAR, RISHTON, LAKSHYON, UPAAY, GURUDEV, KUNDALI, GRAH, COMMENT, DM,
+  REMEDY, PARIBHASHA.
+- Group in: opacity 0→1, y 14→0, scale .96→1 in 0.14 s power3.out; out: 0.08 s; then a hard
+  `tl.set(opacity 0)` at the end (no stale captions on seek).
+- Pops are clamped so they finish inside the group's window (lint `gsap_tween_exceeds_duration`).
+
+### 12.3 Measured sync
+Every speech onset has its caption on screen; word starts match onsets within ±0.12 s.
+
+---
+
+## 13. Step 9: Brand outro (`outro.html`, 63.90–68.40 s)
+| t | Event |
+|---|---|
+| 64.20 | speaker `#cam-wrap` fades 1→0 (0.88 s) while scaling to 1.13; full-frame night sky fades in (1.0 s) |
+| 64.50 | gold halo (900×760 radial) blooms behind the logo position |
+| 64.70 | `logo.png` (820×298 at x 130, y 790) blooms: opacity 0→1, scale .9→1, blur 14→0 px, 1.2 s power3.out; `brightness(1.22) saturate(1.12)` + gold drop-shadow; temple bell |
+| 64.72 | thin gold ring expands from the logo (scale .7→1.9, fades by 66.6) |
+| 65.60 | shimmer: a 200 px white-gold band sweeps across **only the logo's pixels** (`mask-image: url(assets/logo.png)`, `mix-blend-mode: screen`), 1.25 s |
+| 65.75 | "॥ जय गुरुदेव ॥" (44 px) — bookends the opening |
+| 65.40–68.40 | logo settles 1.00→1.03 (so the frame never freezes) |
+| 67.38–68.38 | everything fades to `#06030d` while the music fades out |
+
+---
+
+## 14. Step 10: Audio
+
+### 14.1 Dialogue assembly (`dialogue.py`)
+- Mono `(L+R)/2` at 48 kHz, same pieces as the video.
+- Every join: **80 ms equal-power crossfade** (sin/cos) centred on the cut, so output length equals video length.
+- 30 ms fade-in at the very start, 250 ms fade-out at the end of the last piece.
+
+### 14.2 Dialogue chain (`mix.py`, in order)
+```
+highpass=f=80:poles=2                       # rumble
+afftdn=nr=12:nf=-48:tn=1                    # light room-noise cleanup, tracks the noise floor
+equalizer=f=280:t=q:w=1.2:g=-1.5            # de-mud
+equalizer=f=4000:t=q:w=0.9:g=2              # presence +2 dB
+equalizer=f=10500:t=h:w=2000:g=1            # air
+deesser=i=0.35:m=0.5:f=0.5
+acompressor=threshold=-21dB:ratio=3:attack=8:release=140:makeup=3dB:knee=4
+alimiter=limit=0.89:attack=2:release=40:level=false
+```
+
+### 14.3 Music bed (`music.py`, synthesized, deterministic seed 108)
+No music library was available, so the bed is synthesized in numpy:
+- **Tanpura** in D (Sa = 146.83 Hz): strings Pa (A2), Sa, Sa, low Sa (D2), one pluck every 0.7 s
+  (cycle 2.8 s). Each pluck: 33 harmonics with `1/n^0.85` and a **jawari** bump whose centre sweeps from
+  harmonic 2.5 to 16.5 over 1.8 s (the buzzing shimmer), envelope attack 12 ms, decay τ 3.2 s.
+- **Pad**: D sus2 voicing (D2, A2, D3, E3, A3, D4), three detuned voices each (−0.25 %, 0, +0.28 %), 8
+  harmonics `1/n^1.6`, slow swell LFO 0.045 Hz.
+- **Sub drone**: D2 + D1 sines.
+- **Sparkles**: D-major-pentatonic pings two octaves up, every 2.6–4.8 s, 0.9 s decay.
+- Mix 0.95 tanpura / 0.55 pad / 0.30 sub / 0.16 sparkle → 1.2 s fade-in → stereo **convolution reverb**
+  (3.4 s noise-tail IR, darkened, 38 % wet, 11 ms right-channel offset for width).
+- **Temple bell** (`bell.wav`): f0 523 Hz, inharmonic partials 0.5 (hum), 1, 1.183, 1.506, 2, 2.514, 2.662,
+  3.011, 4.166, 5.433 with decays 5.5→0.5 s, each a ±0.9 Hz beating doublet, 4 ms strike noise, 2.5 s reverb.
+
+### 14.4 Bed level, ducking, automation
+- Base gain −17 dB; ×1.45 during 0–3.2 s (hook lift); rises to ×1.5 from 62.9 s (CTA/outro lift).
+- Sidechain ducking keyed by the dialogue: `sidechaincompress=threshold=0.03:ratio=5:attack=60:release=450`.
+- Whole mix: `afade=t=out:st=66.5:d=1.9:curve=qsin` (ends with the visual fade).
+
+### 14.5 SFX map (output seconds, gain relative to the file)
+| t | Sound | Gain | Beat |
+|---|---|---|---|
+| 0.06 | temple bell | −9 dB | "Jai Gurudev" |
+| 0.00 (file trimmed 0.18 s) | whoosh-cinematic | −15 | riser peaking on "KAAL" (2.37) |
+| 2.31 | impact-bass-1 | −7 | sub hit on the title reveal |
+| 9.56 | whoosh | −16 | zoom-through into the chart |
+| 9.95 | whoosh-short | −20 | chart draws |
+| 13.06 + i·0.15 (×7) | click-soft | −15 | seven grah |
+| 15.13 | sparkle | −15 | "= KAAL SARP DOSH" |
+| 16.92 | whoosh | −18 | chart recedes |
+| 18.58 | sparkle | −17 | "ek andekha pehlu" |
+| 23.74 | whoosh | −16 | RAHU card |
+| 32.46 | whoosh | −16 | KETU card |
+| 39.10 | whoosh | −17 | "Ab zara sochiye" |
+| 39.27 | impact-bass-1 | −15 | weight on the question |
+| 41.10 / 43.05 | whoosh-short | −21 | pendulum to future / past |
+| 45.50 | ping | −6 | the "?" |
+| 47.16 | whoosh | −18 | impact header |
+| 49.22 / 50.12 / 51.02 / 52.54 | pop | −10 | four life cards |
+| 54.32 | glitch-3 | −24 | cards shaken |
+| 55.46 | whoosh | −17 | CTA emblem |
+| 59.92 | whoosh | −17 | comment pill |
+| 60.55 + i·0.09 (×5) | key-press | −16 | typing U-P-A-A-Y |
+| 61.40 / 61.42 | click / pop | −10 / −12 | tap send |
+| 62.16 | notification | −3 | DM badge |
+| 62.95 | sparkle | −16 | badge shine |
+| 64.05 | whoosh | −20 | CTA lifts away |
+| 64.66 | temple bell | −11 | logo blooms |
+| 65.55 | sparkle | −16 | logo shimmer |
+Whooshes are placed ~0.14–0.16 s before their visual beat (the whoosh peak sits 0.16 s into the file); pops 0.10 s early.
+
+### 14.6 Mastering (two-pass, linear)
+1. All stems: `amix=normalize=0`, dialogue padded with `apad=whole_dur=68.4` (otherwise amix stops at 65.08 s).
+2. Pass 1: `loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json` → read measured_I/TP/LRA/thresh/offset.
+3. Pass 2: `loudnorm=...:linear=true:measured_*=…` then `alimiter=limit=0.86:attack=1:release=30:level=false`.
+4. Verify with `ebur128=peak=true`: **I = −14.0 LUFS, true peak −1.2 dBTP**.
+
+---
+
+## 15. Step 11: Render and mux
+
+```bash
+cd reel_project
+npx hyperframes check --json                                  # must be ok:true
+npx hyperframes snapshot --at 0.5,2.75,9.4,... -o .hyperframes/artifacts/snapshots/review
+# 1080p
+npx hyperframes render --fps 50 --quality delivery --keyframe-interval 2 -o renders/reel_hf.mp4
+# 4K (Chrome renders at 2× DPR; graphics and text are re-rasterized, not upscaled)
+npx hyperframes render --resolution portrait-4k --fps 50 --quality delivery --keyframe-interval 2 -o renders/reel_hf_4k.mp4
+# remux: keep the rendered picture, replace audio with the master
+ffmpeg -i renders/reel_hf.mp4 -i assets/master_mix.wav -map 0:v:0 -map 1:a:0 \
+  -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart -shortest ../final_9x16.mp4
+```
+For 4K, `assets/speaker.mp4` must be the 2160×2120 version (`render_speaker.py 4k`); for 1080p either works.
+Render time on this laptop (Ryzen 7 7445HS): 1080p50 ≈ 2 min (136 MB); 4K50 ≈ 7.5 min (685 MB, H.264 level 5.2, ~80 Mb/s).
+
+---
+
+## 16. Step 12: QA checklist (what was verified, with results)
+
+| Check | How | Result |
+|---|---|---|
+| Lint / layout / contrast / motion / craft / audio | `hyperframes check --json` | ok: true |
+| Visual review | snapshots at ~25 key times + a 24-frame contact sheet of the final MP4 | no overlaps, clean seam |
+| Loudness | `ebur128=peak=true` on the final MP4 | −14.0 LUFS, −1.2 dBTP |
+| Clipping | `astats` flat factor | 0 |
+| Dead air | `silencedetect=noise=-40dB:d=0.45` on dialogue | only the intended end hold |
+| Crew bleed | cut map excludes 87.68–119.60 and everything after 125.0 | none |
+| Caption sync | onset-vs-word-start comparison script | all within ±0.12 s, caption visible at every onset |
+| Eye contact | face-cropped contact sheets at every cut | camera-facing throughout |
+| Frame count | ffprobe | 3420 frames @ 50 fps = 68.40 s |
+
+---
+
+## 17. Bugs hit and their fixes (read before building)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Whisper words stamped at 0.0 s / wrong by seconds | whisper.cpp default timestamps | `-dtw medium -ojf`, and **`-nfa`** (DTW is silently disabled with flash attention) |
+| One sentence (63–71 s) came out as garbage | long-context drift | re-transcribe that region alone as a chunk, add the offset back |
+| Kundali and serpents shifted by exactly their half-size and clipped | GSAP `svgOrigin` on `<g>` inside `viewBox="-250 -250 500 500"` | one SVG per animated layer, animate the `<svg>` element with `transformOrigin:"50% 50%"` |
+| Lint error `gsap_non_transform_motion` | tweening `letterSpacing` (snaps to whole pixels, stutters) | use opacity + scale + blur instead |
+| Hard horizontal line at y≈1100 during the outro | `#bg-base` was only 1100 px tall | make it full-frame 1920 px |
+| Dark band and hard edge where the video starts | opaque seam div + abrupt video top | alpha-mask the top 170 px of `#cam-wrap` (and the B-roll layers) |
+| "KAAL SARP / DOSH HAI?" split across captions | 18-char limit hit mid-phrase | break *before* "Kaal" when the phrase won't fit; keep-together pairs |
+| Orphan one-word captions (SE, HAIN, JAB) | punctuation/pauses | orphan merge rule (§12.1) |
+| Caption pop still animating after its group ends | pop durations not clamped | clamp to the group window |
+| Frame 0 shows elements meant to be hidden | `tl.set(..., 0)` doesn't render at exactly t=0 | hide initial state in CSS (`opacity:0`) |
+| Typing caret lagged inside the letters | caret offsets measured for a narrower font | measured widths: `[0,52,100,150,199,250]` |
+| Pendulum pivot touched the header | pivot at y 372 | pivot y 396, shorter rod |
+| Mix only 65.08 s long | `amix duration=first` with the shorter dialogue first | `apad=whole_dur=68.4` on the dialogue |
+| loudnorm JSON parse error | stderr has text after the JSON | slice from the last `{` to the first `}` after it |
+| True peak −0.9 dBTP (over target) | limiter at 0.89 | limiter 0.86 after linear loudnorm |
+| Captions over the face | crop too tight | full-height crop: head-top at y≈1030, captions at 896–1006 |
+
+---
+
+## 18. Design tokens
+
+| Token | Value | Use |
+|---|---|---|
+| night | `#090614` | top of the sky, root |
+| indigo | `#1a0b2e` | sky mid |
+| crimson | `#4a0a1c` / `#5a0a16` | seam, matches the red wall |
+| saffron | `#ffb800` | power words, accents |
+| gold light | `#ffd98a`, `#f5d48a`, `#ffc94a` | labels, strokes |
+| gold gradient | `#fff4c8 → #ffd24a → #ffb800 → #c57a00` | hero titles |
+| card glass | `rgba(48,18,70,.86) → rgba(16,6,28,.9)`, border `rgba(255,190,60,.75)` | cards |
+| danger | `#d4142c`, `#ff3b4a` | Rahu/Ketu nodes, warnings |
+| caption ink | `#ffffff`, outline `#14051f` | captions |
+| fonts | Montserrat 800/900; Playfair Display 900 ("?"); Noto Sans Devanagari 700/900 | |
+
+---
+
+## 19. Making the next reel: what to change
+
+1. Put the new source next to the project; set `SRC` in `analyze.sh` and `render_speaker.py`.
+2. Run `analyze.sh` and `envelope.py`; read the transcript and the speech regions; make face contact sheets
+   around every candidate cut and drop anything off-camera, fumbled or with crew audio.
+3. Edit `edl.py`: `PIECES` (cut edges inside gaps: ~0.12–0.2 s before an onset, ~0.15–0.2 s after an offset)
+   and `REGIONS` (Romanized words aligned 1:1 with Whisper's words). Run it.
+4. Re-check the crop: find the face centre in the new footage and adjust `crop=2200:2160:780:0` so the head-top
+   lands at canvas y ≈ 1030. Run `render_speaker.py`.
+5. Rewrite the scene files for the new topic: keep the structure (one idea per 6–12 s, every element entering
+   **on its spoken word** from `words.json`), reuse the bg/broll/captions/outro files as they are.
+6. Update the punch-in table in `index.html` to the new cut times and emphasis words.
+7. Update the SFX table in `mix.py` to the new beats; update `DUR` in `music.py` (≥ film + 2 s), `mix.py`,
+   `gen_captions.py`, and every `data-duration` that equals the film length.
+8. Run `dialogue.py → music.py → mix.py → gen_captions.py`, then check → snapshot → render → remux (§15).
+
+---
+
+## 20. Ready prompt for Antigravity / another agent
+
+```
+You are rebuilding a high-retention 9:16 Jyotish reel at the exact quality level documented in
+reel_project/PLAYBOOK.md. Read the whole playbook first, especially §17 (bugs and fixes).
+
+Source: <path to new 4K landscape MP4>. Logo: project/logo.png.
+Output: 1080×1920 and 2160×3840, 50 fps, H.264 + AAC 48 kHz, −14 LUFS / −1 dBTP.
+
+Follow the pipeline in §4 in order, reusing reel_project/pipeline/scripts and the composition structure in
+reel_project/compositions. Specifically:
+1. Analyse: whisper-cli medium, -l hi, -dtw medium -nfa -ojf; re-transcribe unclear regions as isolated chunks;
+   25 ms loudness envelope at −38 dB; face contact sheets at every cut. Keep only confident, camera-facing
+   delivery; remove fumbles, crew talk, and pauses longer than ~0.4 s.
+2. Build the EDL and the Hinglish word map; video and audio from the same EDL; 80 ms equal-power crossfades.
+3. Speaker feed: full-height crop around the face, the exact grade chain in §7.2, head-top at canvas y≈1030.
+4. Layout §8 (cosmic stage 0–860, alpha-masked seam, speaker 860–1920), punch-ins §9 (instant scale change at
+   every jump cut, eased pushes on emphasis words, strongest 1.14 on the key rhetorical question).
+5. One motion-graphics scene per idea, each element entering on its spoken word (times from words.json), gold
+   on deep indigo, tokens in §18. Reuse bg.html, broll.html, outro.html; regenerate captions with
+   gen_captions.py.
+6. Audio §14: dialogue chain, synthesized tanpura bed with sidechain ducking, SFX on visual beats, two-pass
+   linear loudnorm.
+7. QA §16: hyperframes check must pass; snapshot and inspect frames; verify loudness, dead air and caption sync;
+   fix and re-render until clean. Then render 1080p and 4K and remux the master audio (§15).
+Report every measured number at the end.
+```

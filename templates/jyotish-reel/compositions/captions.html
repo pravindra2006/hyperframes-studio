@@ -1,0 +1,544 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+    .cg {
+      position: absolute; left: 0; top: 896px; width: 1080px; height: 110px; overflow: visible;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cgi {
+      width: 1080px; text-align: center; white-space: nowrap; line-height: 1.05;
+      font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase;
+    }
+    .cgi span {
+      display: inline-block; margin: 0 0.06em; color: #ffffff;
+      -webkit-text-stroke: 0.15em #14051f; paint-order: stroke fill;
+      text-shadow: 0 0.07em 0.12em rgba(0, 0, 0, 0.85), 0 0 0.5em rgba(0, 0, 0, 0.45);
+    }
+    .cgi span.pw { text-shadow: 0 0.07em 0.12em rgba(0, 0, 0, 0.85), 0 0 0.45em rgba(255, 150, 0, 0.55); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cg0" class="cg clip" data-start="0.055" data-duration="1.085" style="font-size:76px"><div class="cgi" id="cg0i"><span id="cw0_0" class="nw">JAI</span> <span id="cw0_1" class="pw">GURUDEV</span></div></div>
+    <div id="cg1" class="cg clip" data-start="1.140" data-duration="0.850" style="font-size:60px"><div class="cgi" id="cg1i"><span id="cw1_0" class="nw">KYA</span> <span id="cw1_1" class="nw">AAPKI</span> <span id="cw1_2" class="pw">KUNDALI</span></div></div>
+    <div id="cg2" class="cg clip" data-start="1.990" data-duration="0.320" style="font-size:76px"><div class="cgi" id="cg2i"><span id="cw2_0" class="nw">MEIN</span> <span id="cw2_1" class="nw">BHI</span></div></div>
+    <div id="cg3" class="cg clip" data-start="2.310" data-duration="1.140" style="font-size:54px"><div class="cgi" id="cg3i"><span id="cw3_0" class="pw">KAAL</span> <span id="cw3_1" class="pw">SARP</span> <span id="cw3_2" class="pw">DOSH</span> <span id="cw3_3" class="nw">HAI?</span></div></div>
+    <div id="cg4" class="cg clip" data-start="3.450" data-duration="0.980" style="font-size:56px"><div class="cgi" id="cg4i"><span id="cw4_0" class="nw">AUR</span> <span id="cw4_1" class="nw">KYA</span> <span id="cw4_2" class="nw">AAP</span> <span id="cw4_3" class="nw">JAANTE</span></div></div>
+    <div id="cg5" class="cg clip" data-start="4.430" data-duration="0.660" style="font-size:76px"><div class="cgi" id="cg5i"><span id="cw5_0" class="nw">HAIN</span> <span id="cw5_1" class="nw">KI</span> <span id="cw5_2" class="nw">AAPKE</span></div></div>
+    <div id="cg6" class="cg clip" data-start="5.090" data-duration="0.570" style="font-size:76px"><div class="cgi" id="cg6i"><span id="cw6_0" class="nw">JEEVAN</span> <span id="cw6_1" class="nw">KO</span> <span id="cw6_2" class="nw">KIS</span></div></div>
+    <div id="cg7" class="cg clip" data-start="5.660" data-duration="0.470" style="font-size:68px"><div class="cgi" id="cg7i"><span id="cw7_0" class="nw">TARAH</span> <span id="cw7_1" class="nw">PRABHAVIT</span></div></div>
+    <div id="cg8" class="cg clip" data-start="6.130" data-duration="0.900" style="font-size:72px"><div class="cgi" id="cg8i"><span id="cw8_0" class="nw">KAR</span> <span id="cw8_1" class="nw">SAKTA</span> <span id="cw8_2" class="nw">HAI?</span></div></div>
+    <div id="cg9" class="cg clip" data-start="7.030" data-duration="0.980" style="font-size:76px"><div class="cgi" id="cg9i"><span id="cw9_0" class="nw">TO</span> <span id="cw9_1" class="nw">CHALIYE</span></div></div>
+    <div id="cg10" class="cg clip" data-start="8.010" data-duration="0.520" style="font-size:72px"><div class="cgi" id="cg10i"><span id="cw10_0" class="nw">PEHLE</span> <span id="cw10_1" class="nw">ISKI</span> <span id="cw10_2" class="nw">HUM</span></div></div>
+    <div id="cg11" class="cg clip" data-start="8.530" data-duration="0.520" style="font-size:76px"><div class="cgi" id="cg11i"><span id="cw11_0" class="pw">PARIBHASHA</span></div></div>
+    <div id="cg12" class="cg clip" data-start="9.050" data-duration="0.825" style="font-size:76px"><div class="cgi" id="cg12i"><span id="cw12_0" class="nw">SAMJHENGE</span></div></div>
+    <div id="cg13" class="cg clip" data-start="9.875" data-duration="1.075" style="font-size:64px"><div class="cgi" id="cg13i"><span id="cw13_0" class="nw">JAB</span> <span id="cw13_1" class="pw">KUNDALI</span> <span id="cw13_2" class="nw">MEIN</span></div></div>
+    <div id="cg14" class="cg clip" data-start="10.950" data-duration="1.280" style="font-size:64px"><div class="cgi" id="cg14i"><span id="cw14_0" class="pw">RAHU</span> <span id="cw14_1" class="nw">AUR</span> <span id="cw14_2" class="pw">KETU</span> <span id="cw14_3" class="nw">KE</span></div></div>
+    <div id="cg15" class="cg clip" data-start="12.230" data-duration="1.160" style="font-size:72px"><div class="cgi" id="cg15i"><span id="cw15_0" class="nw">EK</span> <span id="cw15_1" class="nw">TARAF</span> <span id="cw15_2" class="nw">SABHI</span></div></div>
+    <div id="cg16" class="cg clip" data-start="13.390" data-duration="1.240" style="font-size:50px"><div class="cgi" id="cg16i"><span id="cw16_0" class="nw">SAAT</span> <span id="cw16_1" class="pw">GRAH</span> <span id="cw16_2" class="nw">AA</span> <span id="cw16_3" class="nw">JAATE</span> <span id="cw16_4" class="nw">HAIN</span></div></div>
+    <div id="cg17" class="cg clip" data-start="14.630" data-duration="0.500" style="font-size:76px"><div class="cgi" id="cg17i"><span id="cw17_0" class="nw">TO</span> <span id="cw17_1" class="nw">ISE</span></div></div>
+    <div id="cg18" class="cg clip" data-start="15.130" data-duration="0.820" style="font-size:60px"><div class="cgi" id="cg18i"><span id="cw18_0" class="pw">KAAL</span> <span id="cw18_1" class="pw">SARP</span> <span id="cw18_2" class="pw">DOSH</span> <span id="cw18_3" class="nw">KI</span></div></div>
+    <div id="cg19" class="cg clip" data-start="15.950" data-duration="1.030" style="font-size:50px"><div class="cgi" id="cg19i"><span id="cw19_0" class="pw">KUNDALI</span> <span id="cw19_1" class="nw">KAHA</span> <span id="cw19_2" class="nw">JAATA</span> <span id="cw19_3" class="nw">HAI</span></div></div>
+    <div id="cg20" class="cg clip" data-start="16.980" data-duration="0.670" style="font-size:72px"><div class="cgi" id="cg20i"><span id="cw20_0" class="nw">LEKIN</span> <span id="cw20_1" class="nw">AAJ</span> <span id="cw20_2" class="nw">MAIN</span></div></div>
+    <div id="cg21" class="cg clip" data-start="17.650" data-duration="0.920" style="font-size:56px"><div class="cgi" id="cg21i"><span id="cw21_0" class="nw">AAPKO</span> <span id="cw21_1" class="nw">ISKA</span> <span id="cw21_2" class="nw">EK</span> <span id="cw21_3" class="nw">AISA</span></div></div>
+    <div id="cg22" class="cg clip" data-start="18.570" data-duration="0.660" style="font-size:68px"><div class="cgi" id="cg22i"><span id="cw22_0" class="nw">PEHLU</span> <span id="cw22_1" class="nw">BATANE</span> <span id="cw22_2" class="nw">JA</span></div></div>
+    <div id="cg23" class="cg clip" data-start="19.230" data-duration="0.780" style="font-size:76px"><div class="cgi" id="cg23i"><span id="cw23_0" class="nw">RAHA</span> <span id="cw23_1" class="nw">HOON</span></div></div>
+    <div id="cg24" class="cg clip" data-start="20.010" data-duration="0.640" style="font-size:72px"><div class="cgi" id="cg24i"><span id="cw24_0" class="nw">JIS</span> <span id="cw24_1" class="nw">PAR</span> <span id="cw24_2" class="nw">SHAYAD</span></div></div>
+    <div id="cg25" class="cg clip" data-start="20.650" data-duration="0.700" style="font-size:60px"><div class="cgi" id="cg25i"><span id="cw25_0" class="nw">AAPNE</span> <span id="cw25_1" class="nw">KABHI</span> <span id="cw25_2" class="nw">DHYAN</span></div></div>
+    <div id="cg26" class="cg clip" data-start="21.350" data-duration="0.770" style="font-size:72px"><div class="cgi" id="cg26i"><span id="cw26_0" class="nw">NAHI</span> <span id="cw26_1" class="nw">DIYA</span> <span id="cw26_2" class="nw">HOGA</span></div></div>
+    <div id="cg27" class="cg clip" data-start="22.120" data-duration="1.770" style="font-size:50px"><div class="cgi" id="cg27i"><span id="cw27_0" class="nw">JYOTISH</span> <span id="cw27_1" class="nw">DRISHTIKON</span> <span id="cw27_2" class="nw">SE</span></div></div>
+    <div id="cg28" class="cg clip" data-start="23.890" data-duration="1.080" style="font-size:76px"><div class="cgi" id="cg28i"><span id="cw28_0" class="pw">RAHU</span> <span id="cw28_1" class="nw">KE</span> <span id="cw28_2" class="nw">NIKAT</span></div></div>
+    <div id="cg29" class="cg clip" data-start="24.970" data-duration="0.780" style="font-size:68px"><div class="cgi" id="cg29i"><span id="cw29_0" class="nw">ADHIK</span> <span id="cw29_1" class="pw">GRAH</span> <span id="cw29_2" class="nw">HONE</span></div></div>
+    <div id="cg30" class="cg clip" data-start="25.750" data-duration="1.460" style="font-size:56px"><div class="cgi" id="cg30i"><span id="cw30_0" class="nw">PAR</span> <span id="cw30_1" class="nw">VYAKTI</span> <span id="cw30_2" class="nw">KI</span> <span id="cw30_3" class="nw">SOCH</span></div></div>
+    <div id="cg31" class="cg clip" data-start="27.210" data-duration="0.540" style="font-size:76px"><div class="cgi" id="cg31i"><span id="cw31_0" class="pw">BHAVISHYA</span> <span id="cw31_1" class="nw">KI</span></div></div>
+    <div id="cg32" class="cg clip" data-start="27.750" data-duration="0.840" style="font-size:76px"><div class="cgi" id="cg32i"><span id="cw32_0" class="nw">CHINTAON</span></div></div>
+    <div id="cg33" class="cg clip" data-start="28.590" data-duration="1.420" style="font-size:56px"><div class="cgi" id="cg33i"><span id="cw33_0" class="nw">ANISHCHITATAON</span> <span id="cw33_1" class="nw">AUR</span></div></div>
+    <div id="cg34" class="cg clip" data-start="30.010" data-duration="0.740" style="font-size:64px"><div class="cgi" id="cg34i"><span id="cw34_0" class="nw">MAHATVAKANKSHAON</span></div></div>
+    <div id="cg35" class="cg clip" data-start="30.750" data-duration="0.680" style="font-size:64px"><div class="cgi" id="cg35i"><span id="cw35_0" class="nw">MEIN</span> <span id="cw35_1" class="nw">ADHIK</span> <span id="cw35_2" class="nw">ULAJH</span></div></div>
+    <div id="cg36" class="cg clip" data-start="31.430" data-duration="0.720" style="font-size:76px"><div class="cgi" id="cg36i"><span id="cw36_0" class="nw">SAKTI</span> <span id="cw36_1" class="nw">HAI</span></div></div>
+    <div id="cg37" class="cg clip" data-start="32.150" data-duration="1.040" style="font-size:56px"><div class="cgi" id="cg37i"><span id="cw37_0" class="nw">VAHI</span> <span id="cw37_1" class="pw">KETU</span> <span id="cw37_2" class="nw">KE</span> <span id="cw37_3" class="nw">NIKAT</span></div></div>
+    <div id="cg38" class="cg clip" data-start="33.190" data-duration="1.210" style="font-size:54px"><div class="cgi" id="cg38i"><span id="cw38_0" class="nw">ADHIK</span> <span id="cw38_1" class="pw">GRAH</span> <span id="cw38_2" class="nw">HONE</span> <span id="cw38_3" class="nw">PAR</span></div></div>
+    <div id="cg39" class="cg clip" data-start="34.400" data-duration="0.930" style="font-size:68px"><div class="cgi" id="cg39i"><span id="cw39_0" class="nw">VYAKTI</span> <span id="cw39_1" class="pw">ATEET</span> <span id="cw39_2" class="nw">KI</span></div></div>
+    <div id="cg40" class="cg clip" data-start="35.330" data-duration="0.860" style="font-size:76px"><div class="cgi" id="cg40i"><span id="cw40_0" class="nw">GHATNAON</span></div></div>
+    <div id="cg41" class="cg clip" data-start="36.190" data-duration="1.320" style="font-size:60px"><div class="cgi" id="cg41i"><span id="cw41_0" class="nw">PURANI</span> <span id="cw41_1" class="nw">YAADON</span> <span id="cw41_2" class="nw">AUR</span></div></div>
+    <div id="cg42" class="cg clip" data-start="37.510" data-duration="0.580" style="font-size:72px"><div class="cgi" id="cg42i"><span id="cw42_0" class="nw">ANUBHAVON</span> <span id="cw42_1" class="nw">MEIN</span></div></div>
+    <div id="cg43" class="cg clip" data-start="38.090" data-duration="1.160" style="font-size:54px"><div class="cgi" id="cg43i"><span id="cw43_0" class="nw">ULJHA</span> <span id="cw43_1" class="nw">REH</span> <span id="cw43_2" class="nw">SAKTA</span> <span id="cw43_3" class="nw">HAI</span></div></div>
+    <div id="cg44" class="cg clip" data-start="39.250" data-duration="1.220" style="font-size:68px"><div class="cgi" id="cg44i"><span id="cw44_0" class="nw">AB</span> <span id="cw44_1" class="nw">ZARA</span> <span id="cw44_2" class="nw">SOCHIYE</span></div></div>
+    <div id="cg45" class="cg clip" data-start="40.470" data-duration="0.720" style="font-size:68px"><div class="cgi" id="cg45i"><span id="cw45_0" class="nw">JO</span> <span id="cw45_1" class="nw">VYAKTI</span> <span id="cw45_2" class="nw">KABHI</span></div></div>
+    <div id="cg46" class="cg clip" data-start="41.190" data-duration="0.540" style="font-size:76px"><div class="cgi" id="cg46i"><span id="cw46_0" class="pw">BHAVISHYA</span> <span id="cw46_1" class="nw">KI</span></div></div>
+    <div id="cg47" class="cg clip" data-start="41.730" data-duration="1.160" style="font-size:68px"><div class="cgi" id="cg47i"><span id="cw47_0" class="nw">CHINTA</span> <span id="cw47_1" class="nw">MEIN</span> <span id="cw47_2" class="nw">AUR</span></div></div>
+    <div id="cg48" class="cg clip" data-start="42.890" data-duration="0.740" style="font-size:72px"><div class="cgi" id="cg48i"><span id="cw48_0" class="nw">KABHI</span> <span id="cw48_1" class="pw">ATEET</span> <span id="cw48_2" class="nw">KI</span></div></div>
+    <div id="cg49" class="cg clip" data-start="43.630" data-duration="1.380" style="font-size:50px"><div class="cgi" id="cg49i"><span id="cw49_0" class="nw">YAADON</span> <span id="cw49_1" class="nw">MEIN</span> <span id="cw49_2" class="nw">ULJHA</span> <span id="cw49_3" class="nw">RAHEGA</span></div></div>
+    <div id="cg50" class="cg clip" data-start="45.010" data-duration="0.640" style="font-size:60px"><div class="cgi" id="cg50i"><span id="cw50_0" class="nw">WOH</span> <span id="cw50_1" class="nw">APNE</span> <span id="cw50_2" class="pw">VARTAMAN</span></div></div>
+    <div id="cg51" class="cg clip" data-start="45.650" data-duration="1.345" style="font-size:50px"><div class="cgi" id="cg51i"><span id="cw51_0" class="nw">PAR</span> <span id="cw51_1" class="nw">DHYAN</span> <span id="cw51_2" class="nw">KAISE</span> <span id="cw51_3" class="nw">DEGA?</span></div></div>
+    <div id="cg52" class="cg clip" data-start="46.995" data-duration="0.695" style="font-size:64px"><div class="cgi" id="cg52i"><span id="cw52_0" class="nw">AUR</span> <span id="cw52_1" class="nw">JAB</span> <span id="cw52_2" class="pw">VARTAMAN</span></div></div>
+    <div id="cg53" class="cg clip" data-start="47.690" data-duration="1.120" style="font-size:54px"><div class="cgi" id="cg53i"><span id="cw53_0" class="nw">PAR</span> <span id="cw53_1" class="nw">DHYAN</span> <span id="cw53_2" class="nw">NAHI</span> <span id="cw53_3" class="nw">HOGA</span></div></div>
+    <div id="cg54" class="cg clip" data-start="48.810" data-duration="1.380" style="font-size:72px"><div class="cgi" id="cg54i"><span id="cw54_0" class="nw">TO</span> <span id="cw54_1" class="nw">APNE</span> <span id="cw54_2" class="pw">CAREER</span></div></div>
+    <div id="cg55" class="cg clip" data-start="50.190" data-duration="0.790" style="font-size:76px"><div class="cgi" id="cg55i"><span id="cw55_0" class="pw">VYAPAR</span></div></div>
+    <div id="cg56" class="cg clip" data-start="50.980" data-duration="1.490" style="font-size:56px"><div class="cgi" id="cg56i"><span id="cw56_0" class="pw">RISHTON</span> <span id="cw56_1" class="nw">AUR</span> <span id="cw56_2" class="nw">JEEVAN</span></div></div>
+    <div id="cg57" class="cg clip" data-start="52.470" data-duration="0.990" style="font-size:68px"><div class="cgi" id="cg57i"><span id="cw57_0" class="nw">KE</span> <span id="cw57_1" class="pw">LAKSHYON</span> <span id="cw57_2" class="nw">PAR</span></div></div>
+    <div id="cg58" class="cg clip" data-start="53.460" data-duration="0.830" style="font-size:72px"><div class="cgi" id="cg58i"><span id="cw58_0" class="nw">SAHI</span> <span id="cw58_1" class="nw">TARIKE</span> <span id="cw58_2" class="nw">SE</span></div></div>
+    <div id="cg59" class="cg clip" data-start="54.290" data-duration="0.580" style="font-size:72px"><div class="cgi" id="cg59i"><span id="cw59_0" class="nw">KAAM</span> <span id="cw59_1" class="nw">KAISE</span> <span id="cw59_2" class="nw">KAR</span></div></div>
+    <div id="cg60" class="cg clip" data-start="54.870" data-duration="0.770" style="font-size:76px"><div class="cgi" id="cg60i"><span id="cw60_0" class="nw">PAYEGA?</span></div></div>
+    <div id="cg61" class="cg clip" data-start="55.640" data-duration="0.870" style="font-size:56px"><div class="cgi" id="cg61i"><span id="cw61_0" class="nw">YADI</span> <span id="cw61_1" class="nw">AAPKI</span> <span id="cw61_2" class="pw">KUNDALI</span></div></div>
+    <div id="cg62" class="cg clip" data-start="56.510" data-duration="1.250" style="font-size:50px"><div class="cgi" id="cg62i"><span id="cw62_0" class="nw">MEIN</span> <span id="cw62_1" class="pw">KAAL</span> <span id="cw62_2" class="pw">SARP</span> <span id="cw62_3" class="pw">DOSH</span> <span id="cw62_4" class="nw">HAI</span></div></div>
+    <div id="cg63" class="cg clip" data-start="57.760" data-duration="1.050" style="font-size:56px"><div class="cgi" id="cg63i"><span id="cw63_0" class="nw">AUR</span> <span id="cw63_1" class="nw">AAP</span> <span id="cw63_2" class="nw">ISKE</span> <span id="cw63_3" class="pw">UPAAY</span></div></div>
+    <div id="cg64" class="cg clip" data-start="58.810" data-duration="1.010" style="font-size:56px"><div class="cgi" id="cg64i"><span id="cw64_0" class="nw">JAANNA</span> <span id="cw64_1" class="nw">CHAHTE</span> <span id="cw64_2" class="nw">HAIN</span></div></div>
+    <div id="cg65" class="cg clip" data-start="59.820" data-duration="0.690" style="font-size:60px"><div class="cgi" id="cg65i"><span id="cw65_0" class="nw">TO</span> <span id="cw65_1" class="pw">COMMENT</span> <span id="cw65_2" class="nw">KAREIN</span></div></div>
+    <div id="cg66" class="cg clip" data-start="60.510" data-duration="1.140" style="font-size:76px"><div class="cgi" id="cg66i"><span id="cw66_0" class="pw">UPAAY</span></div></div>
+    <div id="cg67" class="cg clip" data-start="61.650" data-duration="0.700" style="font-size:68px"><div class="cgi" id="cg67i"><span id="cw67_0" class="pw">REMEDY</span> <span id="cw67_1" class="nw">AAPKE</span> <span id="cw67_2" class="pw">DM</span></div></div>
+    <div id="cg68" class="cg clip" data-start="62.350" data-duration="0.540" style="font-size:76px"><div class="cgi" id="cg68i"><span id="cw68_0" class="nw">MEIN</span> <span id="cw68_1" class="nw">DIRECT</span></div></div>
+    <div id="cg69" class="cg clip" data-start="62.890" data-duration="0.940" style="font-size:72px"><div class="cgi" id="cg69i"><span id="cw69_0" class="nw">PAHUNCH</span> <span id="cw69_1" class="nw">JAYEGI</span></div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cw0_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 0.115);
+      tl.fromTo("#cw0_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 0.350);
+      tl.to("#cw0_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 0.470);
+      tl.fromTo("#cg0i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 0.055);
+      tl.to("#cg0i", {opacity:0, duration:0.08, ease:"power2.in"}, 1.060);
+      tl.set("#cg0i", {opacity:0}, 1.140);
+      tl.fromTo("#cw1_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 1.200);
+      tl.fromTo("#cw1_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 1.510);
+      tl.fromTo("#cw1_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.054, ease:"power2.out"}, 1.790);
+      tl.to("#cw1_2", {scale:1.07, duration:0.066, ease:"power2.inOut"}, 1.844);
+      tl.fromTo("#cg1i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 1.140);
+      tl.to("#cg1i", {opacity:0, duration:0.08, ease:"power2.in"}, 1.910);
+      tl.set("#cg1i", {opacity:0}, 1.990);
+      tl.fromTo("#cw2_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 2.050);
+      tl.fromTo("#cw2_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 2.110);
+      tl.fromTo("#cg2i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 1.990);
+      tl.to("#cg2i", {opacity:0, duration:0.08, ease:"power2.in"}, 2.230);
+      tl.set("#cg2i", {opacity:0}, 2.310);
+      tl.fromTo("#cw3_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 2.370);
+      tl.to("#cw3_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 2.490);
+      tl.fromTo("#cw3_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 2.490);
+      tl.to("#cw3_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 2.610);
+      tl.fromTo("#cw3_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 2.830);
+      tl.to("#cw3_2", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 2.950);
+      tl.fromTo("#cw3_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 3.010);
+      tl.fromTo("#cg3i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 2.310);
+      tl.to("#cg3i", {opacity:0, duration:0.08, ease:"power2.in"}, 3.370);
+      tl.set("#cg3i", {opacity:0}, 3.450);
+      tl.fromTo("#cw4_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 3.510);
+      tl.fromTo("#cw4_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 3.690);
+      tl.fromTo("#cw4_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 3.810);
+      tl.fromTo("#cw4_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 4.050);
+      tl.fromTo("#cg4i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 3.450);
+      tl.to("#cg4i", {opacity:0, duration:0.08, ease:"power2.in"}, 4.350);
+      tl.set("#cg4i", {opacity:0}, 4.430);
+      tl.fromTo("#cw5_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 4.490);
+      tl.fromTo("#cw5_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 4.730);
+      tl.fromTo("#cw5_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 4.850);
+      tl.fromTo("#cg5i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 4.430);
+      tl.to("#cg5i", {opacity:0, duration:0.08, ease:"power2.in"}, 5.010);
+      tl.set("#cg5i", {opacity:0}, 5.090);
+      tl.fromTo("#cw6_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 5.150);
+      tl.fromTo("#cw6_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 5.430);
+      tl.fromTo("#cw6_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 5.560);
+      tl.fromTo("#cg6i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 5.090);
+      tl.to("#cg6i", {opacity:0, duration:0.08, ease:"power2.in"}, 5.580);
+      tl.set("#cg6i", {opacity:0}, 5.660);
+      tl.fromTo("#cw7_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 5.720);
+      tl.fromTo("#cw7_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 5.850);
+      tl.fromTo("#cg7i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 5.660);
+      tl.to("#cg7i", {opacity:0, duration:0.08, ease:"power2.in"}, 6.050);
+      tl.set("#cg7i", {opacity:0}, 6.130);
+      tl.fromTo("#cw8_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 6.190);
+      tl.fromTo("#cw8_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 6.370);
+      tl.fromTo("#cw8_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.060, ease:"none"}, 6.890);
+      tl.fromTo("#cg8i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 6.130);
+      tl.to("#cg8i", {opacity:0, duration:0.08, ease:"power2.in"}, 6.950);
+      tl.set("#cg8i", {opacity:0}, 7.030);
+      tl.fromTo("#cw9_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 7.090);
+      tl.fromTo("#cw9_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 7.330);
+      tl.fromTo("#cg9i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 7.030);
+      tl.to("#cg9i", {opacity:0, duration:0.08, ease:"power2.in"}, 7.930);
+      tl.set("#cg9i", {opacity:0}, 8.010);
+      tl.fromTo("#cw10_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 8.070);
+      tl.fromTo("#cw10_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 8.290);
+      tl.fromTo("#cw10_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 8.430);
+      tl.fromTo("#cg10i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 8.010);
+      tl.to("#cg10i", {opacity:0, duration:0.08, ease:"power2.in"}, 8.450);
+      tl.set("#cg10i", {opacity:0}, 8.530);
+      tl.fromTo("#cw11_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 8.590);
+      tl.to("#cw11_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 8.710);
+      tl.fromTo("#cg11i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 8.530);
+      tl.to("#cg11i", {opacity:0, duration:0.08, ease:"power2.in"}, 8.970);
+      tl.set("#cg11i", {opacity:0}, 9.050);
+      tl.fromTo("#cw12_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 9.110);
+      tl.fromTo("#cg12i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 9.050);
+      tl.to("#cg12i", {opacity:0, duration:0.08, ease:"power2.in"}, 9.795);
+      tl.set("#cg12i", {opacity:0}, 9.875);
+      tl.fromTo("#cw13_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 9.935);
+      tl.fromTo("#cw13_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 10.290);
+      tl.to("#cw13_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 10.410);
+      tl.fromTo("#cw13_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 10.630);
+      tl.fromTo("#cg13i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 9.875);
+      tl.to("#cg13i", {opacity:0, duration:0.08, ease:"power2.in"}, 10.870);
+      tl.set("#cg13i", {opacity:0}, 10.950);
+      tl.fromTo("#cw14_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 11.010);
+      tl.to("#cw14_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 11.130);
+      tl.fromTo("#cw14_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 11.230);
+      tl.fromTo("#cw14_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 11.430);
+      tl.to("#cw14_2", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 11.550);
+      tl.fromTo("#cw14_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 11.950);
+      tl.fromTo("#cg14i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 10.950);
+      tl.to("#cg14i", {opacity:0, duration:0.08, ease:"power2.in"}, 12.150);
+      tl.set("#cg14i", {opacity:0}, 12.230);
+      tl.fromTo("#cw15_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 12.290);
+      tl.fromTo("#cw15_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 12.510);
+      tl.fromTo("#cw15_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 13.030);
+      tl.fromTo("#cg15i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 12.230);
+      tl.to("#cg15i", {opacity:0, duration:0.08, ease:"power2.in"}, 13.310);
+      tl.set("#cg15i", {opacity:0}, 13.390);
+      tl.fromTo("#cw16_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 13.450);
+      tl.fromTo("#cw16_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 13.590);
+      tl.to("#cw16_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 13.710);
+      tl.fromTo("#cw16_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 13.830);
+      tl.fromTo("#cw16_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 13.890);
+      tl.fromTo("#cw16_4", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 14.250);
+      tl.fromTo("#cg16i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 13.390);
+      tl.to("#cg16i", {opacity:0, duration:0.08, ease:"power2.in"}, 14.550);
+      tl.set("#cg16i", {opacity:0}, 14.630);
+      tl.fromTo("#cw17_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 14.690);
+      tl.fromTo("#cw17_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 14.850);
+      tl.fromTo("#cg17i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 14.630);
+      tl.to("#cg17i", {opacity:0, duration:0.08, ease:"power2.in"}, 15.050);
+      tl.set("#cg17i", {opacity:0}, 15.130);
+      tl.fromTo("#cw18_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 15.190);
+      tl.to("#cw18_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 15.310);
+      tl.fromTo("#cw18_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 15.290);
+      tl.to("#cw18_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 15.410);
+      tl.fromTo("#cw18_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.108, ease:"power2.out"}, 15.630);
+      tl.to("#cw18_2", {scale:1.07, duration:0.132, ease:"power2.inOut"}, 15.738);
+      tl.fromTo("#cw18_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 15.850);
+      tl.fromTo("#cg18i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 15.130);
+      tl.to("#cg18i", {opacity:0, duration:0.08, ease:"power2.in"}, 15.870);
+      tl.set("#cg18i", {opacity:0}, 15.950);
+      tl.fromTo("#cw19_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 16.010);
+      tl.to("#cw19_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 16.130);
+      tl.fromTo("#cw19_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 16.290);
+      tl.fromTo("#cw19_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 16.430);
+      tl.fromTo("#cw19_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 16.750);
+      tl.fromTo("#cg19i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 15.950);
+      tl.to("#cg19i", {opacity:0, duration:0.08, ease:"power2.in"}, 16.900);
+      tl.set("#cg19i", {opacity:0}, 16.980);
+      tl.fromTo("#cw20_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 17.040);
+      tl.fromTo("#cw20_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 17.370);
+      tl.fromTo("#cw20_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.060, ease:"none"}, 17.510);
+      tl.fromTo("#cg20i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 16.980);
+      tl.to("#cg20i", {opacity:0, duration:0.08, ease:"power2.in"}, 17.570);
+      tl.set("#cg20i", {opacity:0}, 17.650);
+      tl.fromTo("#cw21_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 17.710);
+      tl.fromTo("#cw21_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 18.030);
+      tl.fromTo("#cw21_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 18.250);
+      tl.fromTo("#cw21_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.060, ease:"none"}, 18.430);
+      tl.fromTo("#cg21i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 17.650);
+      tl.to("#cg21i", {opacity:0, duration:0.08, ease:"power2.in"}, 18.490);
+      tl.set("#cg21i", {opacity:0}, 18.570);
+      tl.fromTo("#cw22_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 18.630);
+      tl.fromTo("#cw22_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 18.970);
+      tl.fromTo("#cw22_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 19.130);
+      tl.fromTo("#cg22i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 18.570);
+      tl.to("#cg22i", {opacity:0, duration:0.08, ease:"power2.in"}, 19.150);
+      tl.set("#cg22i", {opacity:0}, 19.230);
+      tl.fromTo("#cw23_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 19.290);
+      tl.fromTo("#cw23_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 19.390);
+      tl.fromTo("#cg23i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 19.230);
+      tl.to("#cg23i", {opacity:0, duration:0.08, ease:"power2.in"}, 19.930);
+      tl.set("#cg23i", {opacity:0}, 20.010);
+      tl.fromTo("#cw24_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 20.070);
+      tl.fromTo("#cw24_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 20.150);
+      tl.fromTo("#cw24_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 20.410);
+      tl.fromTo("#cg24i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 20.010);
+      tl.to("#cg24i", {opacity:0, duration:0.08, ease:"power2.in"}, 20.570);
+      tl.set("#cg24i", {opacity:0}, 20.650);
+      tl.fromTo("#cw25_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 20.710);
+      tl.fromTo("#cw25_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 20.970);
+      tl.fromTo("#cw25_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 21.090);
+      tl.fromTo("#cg25i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 20.650);
+      tl.to("#cg25i", {opacity:0, duration:0.08, ease:"power2.in"}, 21.270);
+      tl.set("#cg25i", {opacity:0}, 21.350);
+      tl.fromTo("#cw26_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 21.410);
+      tl.fromTo("#cw26_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 21.570);
+      tl.fromTo("#cw26_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 21.790);
+      tl.fromTo("#cg26i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 21.350);
+      tl.to("#cg26i", {opacity:0, duration:0.08, ease:"power2.in"}, 22.040);
+      tl.set("#cg26i", {opacity:0}, 22.120);
+      tl.fromTo("#cw27_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 22.180);
+      tl.fromTo("#cw27_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 22.930);
+      tl.fromTo("#cw27_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 23.410);
+      tl.fromTo("#cg27i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 22.120);
+      tl.to("#cg27i", {opacity:0, duration:0.08, ease:"power2.in"}, 23.810);
+      tl.set("#cg27i", {opacity:0}, 23.890);
+      tl.fromTo("#cw28_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 23.950);
+      tl.to("#cw28_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 24.070);
+      tl.fromTo("#cw28_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 24.230);
+      tl.fromTo("#cw28_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 24.450);
+      tl.fromTo("#cg28i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 23.890);
+      tl.to("#cg28i", {opacity:0, duration:0.08, ease:"power2.in"}, 24.890);
+      tl.set("#cg28i", {opacity:0}, 24.970);
+      tl.fromTo("#cw29_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 25.030);
+      tl.fromTo("#cw29_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 25.350);
+      tl.to("#cw29_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 25.470);
+      tl.fromTo("#cw29_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 25.590);
+      tl.fromTo("#cg29i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 24.970);
+      tl.to("#cg29i", {opacity:0, duration:0.08, ease:"power2.in"}, 25.670);
+      tl.set("#cg29i", {opacity:0}, 25.750);
+      tl.fromTo("#cw30_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 25.810);
+      tl.fromTo("#cw30_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 26.070);
+      tl.fromTo("#cw30_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 26.350);
+      tl.fromTo("#cw30_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 26.550);
+      tl.fromTo("#cg30i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 25.750);
+      tl.to("#cg30i", {opacity:0, duration:0.08, ease:"power2.in"}, 27.130);
+      tl.set("#cg30i", {opacity:0}, 27.210);
+      tl.fromTo("#cw31_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 27.270);
+      tl.to("#cw31_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 27.390);
+      tl.fromTo("#cw31_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 27.650);
+      tl.fromTo("#cg31i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 27.210);
+      tl.to("#cg31i", {opacity:0, duration:0.08, ease:"power2.in"}, 27.670);
+      tl.set("#cg31i", {opacity:0}, 27.750);
+      tl.fromTo("#cw32_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 27.810);
+      tl.fromTo("#cg32i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 27.750);
+      tl.to("#cg32i", {opacity:0, duration:0.08, ease:"power2.in"}, 28.510);
+      tl.set("#cg32i", {opacity:0}, 28.590);
+      tl.fromTo("#cw33_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 28.650);
+      tl.fromTo("#cw33_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 29.830);
+      tl.fromTo("#cg33i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 28.590);
+      tl.to("#cg33i", {opacity:0, duration:0.08, ease:"power2.in"}, 29.930);
+      tl.set("#cg33i", {opacity:0}, 30.010);
+      tl.fromTo("#cw34_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 30.070);
+      tl.fromTo("#cg34i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 30.010);
+      tl.to("#cg34i", {opacity:0, duration:0.08, ease:"power2.in"}, 30.670);
+      tl.set("#cg34i", {opacity:0}, 30.750);
+      tl.fromTo("#cw35_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 30.810);
+      tl.fromTo("#cw35_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 30.970);
+      tl.fromTo("#cw35_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 31.190);
+      tl.fromTo("#cg35i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 30.750);
+      tl.to("#cg35i", {opacity:0, duration:0.08, ease:"power2.in"}, 31.350);
+      tl.set("#cg35i", {opacity:0}, 31.430);
+      tl.fromTo("#cw36_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 31.490);
+      tl.fromTo("#cw36_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 31.830);
+      tl.fromTo("#cg36i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 31.430);
+      tl.to("#cg36i", {opacity:0, duration:0.08, ease:"power2.in"}, 32.070);
+      tl.set("#cg36i", {opacity:0}, 32.150);
+      tl.fromTo("#cw37_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 32.210);
+      tl.fromTo("#cw37_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 32.670);
+      tl.to("#cw37_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 32.790);
+      tl.fromTo("#cw37_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 32.910);
+      tl.fromTo("#cw37_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.040, ease:"none"}, 33.070);
+      tl.fromTo("#cg37i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 32.150);
+      tl.to("#cg37i", {opacity:0, duration:0.08, ease:"power2.in"}, 33.110);
+      tl.set("#cg37i", {opacity:0}, 33.190);
+      tl.fromTo("#cw38_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 33.250);
+      tl.fromTo("#cw38_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 33.530);
+      tl.to("#cw38_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 33.650);
+      tl.fromTo("#cw38_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 33.650);
+      tl.fromTo("#cw38_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 33.970);
+      tl.fromTo("#cg38i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 33.190);
+      tl.to("#cg38i", {opacity:0, duration:0.08, ease:"power2.in"}, 34.320);
+      tl.set("#cg38i", {opacity:0}, 34.400);
+      tl.fromTo("#cw39_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 34.460);
+      tl.fromTo("#cw39_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 34.950);
+      tl.to("#cw39_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 35.070);
+      tl.fromTo("#cw39_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 35.170);
+      tl.fromTo("#cg39i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 34.400);
+      tl.to("#cg39i", {opacity:0, duration:0.08, ease:"power2.in"}, 35.250);
+      tl.set("#cg39i", {opacity:0}, 35.330);
+      tl.fromTo("#cw40_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 35.390);
+      tl.fromTo("#cg40i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 35.330);
+      tl.to("#cg40i", {opacity:0, duration:0.08, ease:"power2.in"}, 36.110);
+      tl.set("#cg40i", {opacity:0}, 36.190);
+      tl.fromTo("#cw41_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 36.250);
+      tl.fromTo("#cw41_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 36.550);
+      tl.fromTo("#cw41_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 37.290);
+      tl.fromTo("#cg41i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 36.190);
+      tl.to("#cg41i", {opacity:0, duration:0.08, ease:"power2.in"}, 37.430);
+      tl.set("#cg41i", {opacity:0}, 37.510);
+      tl.fromTo("#cw42_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 37.570);
+      tl.fromTo("#cw42_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.060, ease:"none"}, 37.950);
+      tl.fromTo("#cg42i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 37.510);
+      tl.to("#cg42i", {opacity:0, duration:0.08, ease:"power2.in"}, 38.010);
+      tl.set("#cg42i", {opacity:0}, 38.090);
+      tl.fromTo("#cw43_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 38.150);
+      tl.fromTo("#cw43_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 38.370);
+      tl.fromTo("#cw43_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 38.650);
+      tl.fromTo("#cw43_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 38.990);
+      tl.fromTo("#cg43i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 38.090);
+      tl.to("#cg43i", {opacity:0, duration:0.08, ease:"power2.in"}, 39.170);
+      tl.set("#cg43i", {opacity:0}, 39.250);
+      tl.fromTo("#cw44_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 39.310);
+      tl.fromTo("#cw44_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 39.610);
+      tl.fromTo("#cw44_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 39.870);
+      tl.fromTo("#cg44i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 39.250);
+      tl.to("#cg44i", {opacity:0, duration:0.08, ease:"power2.in"}, 40.390);
+      tl.set("#cg44i", {opacity:0}, 40.470);
+      tl.fromTo("#cw45_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 40.530);
+      tl.fromTo("#cw45_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 40.830);
+      tl.fromTo("#cw45_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 41.090);
+      tl.fromTo("#cg45i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 40.470);
+      tl.to("#cg45i", {opacity:0, duration:0.08, ease:"power2.in"}, 41.110);
+      tl.set("#cg45i", {opacity:0}, 41.190);
+      tl.fromTo("#cw46_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 41.250);
+      tl.to("#cw46_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 41.370);
+      tl.fromTo("#cw46_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 41.630);
+      tl.fromTo("#cg46i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 41.190);
+      tl.to("#cg46i", {opacity:0, duration:0.08, ease:"power2.in"}, 41.650);
+      tl.set("#cg46i", {opacity:0}, 41.730);
+      tl.fromTo("#cw47_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 41.790);
+      tl.fromTo("#cw47_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 42.290);
+      tl.fromTo("#cw47_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.040, ease:"none"}, 42.770);
+      tl.fromTo("#cg47i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 41.730);
+      tl.to("#cg47i", {opacity:0, duration:0.08, ease:"power2.in"}, 42.810);
+      tl.set("#cg47i", {opacity:0}, 42.890);
+      tl.fromTo("#cw48_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 42.950);
+      tl.fromTo("#cw48_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 43.210);
+      tl.to("#cw48_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 43.330);
+      tl.fromTo("#cw48_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 43.470);
+      tl.fromTo("#cg48i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 42.890);
+      tl.to("#cg48i", {opacity:0, duration:0.08, ease:"power2.in"}, 43.550);
+      tl.set("#cg48i", {opacity:0}, 43.630);
+      tl.fromTo("#cw49_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 43.690);
+      tl.fromTo("#cw49_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 43.910);
+      tl.fromTo("#cw49_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 44.090);
+      tl.fromTo("#cw49_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 44.310);
+      tl.fromTo("#cg49i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 43.630);
+      tl.to("#cg49i", {opacity:0, duration:0.08, ease:"power2.in"}, 44.930);
+      tl.set("#cg49i", {opacity:0}, 45.010);
+      tl.fromTo("#cw50_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 45.070);
+      tl.fromTo("#cw50_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 45.250);
+      tl.fromTo("#cw50_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.090, ease:"power2.out"}, 45.370);
+      tl.to("#cw50_2", {scale:1.07, duration:0.110, ease:"power2.inOut"}, 45.460);
+      tl.fromTo("#cg50i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 45.010);
+      tl.to("#cg50i", {opacity:0, duration:0.08, ease:"power2.in"}, 45.570);
+      tl.set("#cg50i", {opacity:0}, 45.650);
+      tl.fromTo("#cw51_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 45.710);
+      tl.fromTo("#cw51_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 45.850);
+      tl.fromTo("#cw51_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 46.050);
+      tl.fromTo("#cw51_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 46.330);
+      tl.fromTo("#cg51i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 45.650);
+      tl.to("#cg51i", {opacity:0, duration:0.08, ease:"power2.in"}, 46.915);
+      tl.set("#cg51i", {opacity:0}, 46.995);
+      tl.fromTo("#cw52_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 47.055);
+      tl.fromTo("#cw52_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 47.170);
+      tl.fromTo("#cw52_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.108, ease:"power2.out"}, 47.370);
+      tl.to("#cw52_2", {scale:1.07, duration:0.132, ease:"power2.inOut"}, 47.478);
+      tl.fromTo("#cg52i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 46.995);
+      tl.to("#cg52i", {opacity:0, duration:0.08, ease:"power2.in"}, 47.610);
+      tl.set("#cg52i", {opacity:0}, 47.690);
+      tl.fromTo("#cw53_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 47.750);
+      tl.fromTo("#cw53_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 47.870);
+      tl.fromTo("#cw53_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 48.090);
+      tl.fromTo("#cw53_3", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 48.330);
+      tl.fromTo("#cg53i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 47.690);
+      tl.to("#cg53i", {opacity:0, duration:0.08, ease:"power2.in"}, 48.730);
+      tl.set("#cg53i", {opacity:0}, 48.810);
+      tl.fromTo("#cw54_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 48.870);
+      tl.fromTo("#cw54_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 49.070);
+      tl.fromTo("#cw54_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 49.350);
+      tl.to("#cw54_2", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 49.470);
+      tl.fromTo("#cg54i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 48.810);
+      tl.to("#cg54i", {opacity:0, duration:0.08, ease:"power2.in"}, 50.110);
+      tl.set("#cg54i", {opacity:0}, 50.190);
+      tl.fromTo("#cw55_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 50.250);
+      tl.to("#cw55_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 50.370);
+      tl.fromTo("#cg55i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 50.190);
+      tl.to("#cg55i", {opacity:0, duration:0.08, ease:"power2.in"}, 50.900);
+      tl.set("#cg55i", {opacity:0}, 50.980);
+      tl.fromTo("#cw56_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 51.040);
+      tl.to("#cw56_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 51.160);
+      tl.fromTo("#cw56_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 51.930);
+      tl.fromTo("#cw56_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 52.130);
+      tl.fromTo("#cg56i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 50.980);
+      tl.to("#cg56i", {opacity:0, duration:0.08, ease:"power2.in"}, 52.390);
+      tl.set("#cg56i", {opacity:0}, 52.470);
+      tl.fromTo("#cw57_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 52.530);
+      tl.fromTo("#cw57_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 52.670);
+      tl.to("#cw57_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 52.790);
+      tl.fromTo("#cw57_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 53.070);
+      tl.fromTo("#cg57i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 52.470);
+      tl.to("#cg57i", {opacity:0, duration:0.08, ease:"power2.in"}, 53.380);
+      tl.set("#cg57i", {opacity:0}, 53.460);
+      tl.fromTo("#cw58_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 53.520);
+      tl.fromTo("#cw58_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 53.930);
+      tl.fromTo("#cw58_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 54.130);
+      tl.fromTo("#cg58i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 53.460);
+      tl.to("#cg58i", {opacity:0, duration:0.08, ease:"power2.in"}, 54.210);
+      tl.set("#cg58i", {opacity:0}, 54.290);
+      tl.fromTo("#cw59_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 54.350);
+      tl.fromTo("#cw59_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 54.470);
+      tl.fromTo("#cw59_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.030, ease:"none"}, 54.770);
+      tl.fromTo("#cg59i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 54.290);
+      tl.to("#cg59i", {opacity:0, duration:0.08, ease:"power2.in"}, 54.790);
+      tl.set("#cg59i", {opacity:0}, 54.870);
+      tl.fromTo("#cw60_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 54.930);
+      tl.fromTo("#cg60i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 54.870);
+      tl.to("#cg60i", {opacity:0, duration:0.08, ease:"power2.in"}, 55.560);
+      tl.set("#cg60i", {opacity:0}, 55.640);
+      tl.fromTo("#cw61_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 55.700);
+      tl.fromTo("#cw61_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 56.050);
+      tl.fromTo("#cw61_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.045, ease:"power2.out"}, 56.330);
+      tl.to("#cw61_2", {scale:1.07, duration:0.055, ease:"power2.inOut"}, 56.375);
+      tl.fromTo("#cg61i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 55.640);
+      tl.to("#cg61i", {opacity:0, duration:0.08, ease:"power2.in"}, 56.430);
+      tl.set("#cg61i", {opacity:0}, 56.510);
+      tl.fromTo("#cw62_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 56.570);
+      tl.fromTo("#cw62_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 56.750);
+      tl.to("#cw62_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 56.870);
+      tl.fromTo("#cw62_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 56.970);
+      tl.to("#cw62_2", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 57.090);
+      tl.fromTo("#cw62_3", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 57.210);
+      tl.to("#cw62_3", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 57.330);
+      tl.fromTo("#cw62_4", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 57.390);
+      tl.fromTo("#cg62i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 56.510);
+      tl.to("#cg62i", {opacity:0, duration:0.08, ease:"power2.in"}, 57.680);
+      tl.set("#cg62i", {opacity:0}, 57.760);
+      tl.fromTo("#cw63_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 57.820);
+      tl.fromTo("#cw63_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 58.170);
+      tl.fromTo("#cw63_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 58.370);
+      tl.fromTo("#cw63_3", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.072, ease:"power2.out"}, 58.570);
+      tl.to("#cw63_3", {scale:1.07, duration:0.088, ease:"power2.inOut"}, 58.642);
+      tl.fromTo("#cg63i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 57.760);
+      tl.to("#cg63i", {opacity:0, duration:0.08, ease:"power2.in"}, 58.730);
+      tl.set("#cg63i", {opacity:0}, 58.810);
+      tl.fromTo("#cw64_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 58.870);
+      tl.fromTo("#cw64_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 59.130);
+      tl.fromTo("#cw64_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 59.590);
+      tl.fromTo("#cg64i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 58.810);
+      tl.to("#cg64i", {opacity:0, duration:0.08, ease:"power2.in"}, 59.740);
+      tl.set("#cg64i", {opacity:0}, 59.820);
+      tl.fromTo("#cw65_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 59.880);
+      tl.fromTo("#cw65_1", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 60.110);
+      tl.to("#cw65_1", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 60.230);
+      tl.fromTo("#cw65_2", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 60.330);
+      tl.fromTo("#cg65i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 59.820);
+      tl.to("#cg65i", {opacity:0, duration:0.08, ease:"power2.in"}, 60.430);
+      tl.set("#cg65i", {opacity:0}, 60.510);
+      tl.fromTo("#cw66_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 60.570);
+      tl.to("#cw66_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 60.690);
+      tl.fromTo("#cg66i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 60.510);
+      tl.to("#cg66i", {opacity:0, duration:0.08, ease:"power2.in"}, 61.570);
+      tl.set("#cg66i", {opacity:0}, 61.650);
+      tl.fromTo("#cw67_0", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.120, ease:"power2.out"}, 61.710);
+      tl.to("#cw67_0", {scale:1.07, duration:0.180, ease:"power2.inOut"}, 61.830);
+      tl.fromTo("#cw67_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 61.870);
+      tl.fromTo("#cw67_2", {scale:1, color:"#ffffff"}, {scale:1.12, color:"#ffb800", duration:0.040, ease:"power2.out"}, 62.250);
+      tl.to("#cw67_2", {scale:1.07, duration:0.040, ease:"power2.inOut"}, 62.290);
+      tl.fromTo("#cg67i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 61.650);
+      tl.to("#cg67i", {opacity:0, duration:0.08, ease:"power2.in"}, 62.270);
+      tl.set("#cg67i", {opacity:0}, 62.350);
+      tl.fromTo("#cw68_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 62.410);
+      tl.fromTo("#cw68_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 62.670);
+      tl.fromTo("#cg68i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 62.350);
+      tl.to("#cg68i", {opacity:0, duration:0.08, ease:"power2.in"}, 62.810);
+      tl.set("#cg68i", {opacity:0}, 62.890);
+      tl.fromTo("#cw69_0", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 62.950);
+      tl.fromTo("#cw69_1", {color:"#cfc4e0"}, {color:"#ffffff", duration:0.080, ease:"none"}, 63.070);
+      tl.fromTo("#cg69i", {opacity:0, y:14, scale:0.96}, {opacity:1, y:0, scale:1, duration:0.14, ease:"power3.out"}, 62.890);
+      tl.to("#cg69i", {opacity:0, duration:0.08, ease:"power2.in"}, 63.750);
+      tl.set("#cg69i", {opacity:0}, 63.830);
+      tl.to({}, { duration: 68.4 }, 0);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

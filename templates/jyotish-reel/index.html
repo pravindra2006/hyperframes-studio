@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --night: #090614;
+        --indigo: #1a0b2e;
+        --crimson: #5a0a16;
+        --saffron: #ffb800;
+        --gold: #f5c76a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      /* Speaker feed: bottom 55% of the frame */
+      #cam-wrap {
+        position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; overflow: hidden; z-index: 2;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.55) 70px, #000 170px);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.55) 70px, #000 170px);
+      }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 37%; }
+      #speaker { position: absolute; left: 0; top: 0; width: 1080px; height: 1060px; object-fit: cover; }
+      /* Feather that melts the cosmic stage into the studio feed */
+      #seam {
+        position: absolute; left: 0; top: 820px; width: 1080px; height: 240px; z-index: 4; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(26, 11, 46, 0) 0%, rgba(40, 8, 34, 0.38) 40%, rgba(50, 6, 24, 0) 100%);
+      }
+      #seam-glow {
+        position: absolute; left: 0; top: 842px; width: 1080px; height: 40px; z-index: 4; pointer-events: none;
+        background: radial-gradient(ellipse 46% 50% at 50% 50%, rgba(255, 184, 0, 0.16), rgba(255, 120, 0, 0) 70%);
+      }
+      /* Soft frame vignette over everything except captions */
+      #frame-vignette {
+        position: absolute; inset: 0; z-index: 6; pointer-events: none;
+        background: radial-gradient(ellipse 80% 62% at 50% 52%, rgba(0, 0, 0, 0) 62%, rgba(5, 2, 10, 0.42) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.4" data-width="1080" data-height="1920" data-fps="50">
+      <!-- Cosmic Jyotish stage (full length) -->
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html"
+        data-start="0" data-duration="68.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:1"></div>
+
+      <!-- Speaker feed with punch-ins on the untimed #cam wrapper -->
+      <div id="cam-wrap">
+        <div id="cam">
+          <video id="speaker" class="clip" data-start="0" data-duration="65.08" data-track-index="1"
+            src="assets/speaker.mp4" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- Atmospheric B-roll overlays on the speaker feed -->
+      <div id="broll" data-composition-id="broll" data-composition-src="compositions/broll.html"
+        data-start="0" data-duration="68.4" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+
+      <div id="seam"></div>
+      
+      <!-- Beat-by-beat Jyotish motion graphics (top stage) -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="9.76" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="def" data-composition-id="def" data-composition-src="compositions/def.html"
+        data-start="9.76" data-duration="12.36" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="psych" data-composition-id="psych" data-composition-src="compositions/psych.html"
+        data-start="22.12" data-duration="17" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="present" data-composition-id="present" data-composition-src="compositions/present.html"
+        data-start="39.12" data-duration="7.76" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="impact" data-composition-id="impact" data-composition-src="compositions/impact.html"
+        data-start="46.88" data-duration="8.64" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="55.52" data-duration="9.3" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+
+      <div id="frame-vignette"></div>
+
+      <!-- Smooth brand outro: speaker dissolves into the cosmos, logo blooms, fade to night -->
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="63.9" data-duration="4.5" data-track-index="6" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:6"></div>
+
+      <!-- Hinglish captions -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="68.4" data-track-index="4" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index:7"></div>
+
+      <!-- Mastered mix: dialogue + devotional bed + SFX -->
+      <audio id="master-mix" class="clip" data-start="0" data-duration="68.4" data-track-index="5"
+        src="assets/master_mix.wav" data-volume="1"></audio>
+    </div>
+    <script>
+      // Punch-ins: instant re-frames on every cut (they hide the jump), eased pushes on emphasis words.
+      const tl = gsap.timeline({ paused: true });
+      const cam = "#cam";
+      const set = (t, s) => tl.set(cam, { scale: s }, t);
+      const ease = (t, s, d, e) => tl.to(cam, { scale: s, duration: d, ease: e || "power2.inOut" }, t);
+
+      set(0, 1.0);    ease(0.0, 1.04, 1.18, "sine.inOut");                 // Namaste
+      set(1.2, 1.08); ease(2.30, 1.14, 0.38, "power3.out");                // "KAAL SARP DOSH"
+      set(3.44, 1.0); ease(3.5, 1.03, 3.3, "sine.inOut");
+      set(6.92, 1.09); ease(8.5, 1.06, 1.2, "sine.inOut");
+      set(9.76, 1.0); ease(9.8, 1.05, 6.9, "sine.inOut");                  // definition
+      set(16.8, 1.1); ease(19.6, 1.05, 2.4, "sine.inOut");                 // "Lekin aaj..."
+      set(22.12, 1.0); ease(23.9, 1.06, 0.6);                              // "RAHU"
+      ease(27.22, 1.11, 0.42, "power3.out");                               // "bhavishya ki chintaon"
+      ease(31.6, 1.03, 0.9);
+      ease(32.62, 1.07, 0.55);                                             // "KETU"
+      ease(34.9, 1.11, 0.42, "power3.out");                                // "ateet"
+      ease(38.2, 1.04, 0.9);
+      set(39.12, 1.03); ease(39.28, 1.14, 0.45, "power3.out");             // "Ab zara sochiye"
+      ease(41.0, 1.06, 1.1);
+      ease(45.32, 1.12, 0.42, "power3.out");                               // "vartaman"
+      set(46.88, 1.0); ease(49.3, 1.04, 0.5);                              // career...
+      ease(52.6, 1.08, 0.5);
+      ease(54.3, 1.12, 0.42, "power3.out");                                // "kaam kaise kar payega?"
+      set(55.52, 1.02); ease(55.6, 1.06, 4.0, "sine.inOut");
+      set(59.68, 1.0); ease(60.52, 1.1, 0.42, "power3.out");               // "UPAAY"
+      ease(62.2, 1.06, 0.8);
+      ease(63.4, 1.08, 0.8, "sine.inOut");
+      ease(64.2, 1.13, 0.88, "sine.in");                                  // drift in while dissolving
+      tl.fromTo("#cam-wrap", { opacity: 1 }, { opacity: 0, duration: 0.88, ease: "sine.inOut" }, 64.2);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

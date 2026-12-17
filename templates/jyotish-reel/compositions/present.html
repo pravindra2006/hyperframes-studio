@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #pr-head {
+      position: absolute; left: 0; top: 302px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; line-height: 1; color: #fff;
+      text-shadow: 0 0 22px rgba(255, 170, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.95);
+    }
+    #pr-head span { display: inline-block; margin: 0 10px; }
+    #pr-head .gold { color: #ffb800; }
+    #pr-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; overflow: visible; }
+    .pr-lab { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.08em; fill: #f3e6ff; text-anchor: middle; }
+    .pr-hin { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 30px; fill: #ffd98a; text-anchor: middle; }
+    #pr-q { opacity: 0; font-family: "Playfair Display", serif; font-weight: 900; font-size: 58px; fill: #fff4c8; text-anchor: middle; dominant-baseline: central; }
+  </style>
+  <div id="root" data-composition-id="present" data-width="1080" data-height="1920">
+    <div id="pr-head"><span id="pr-h1">AB</span><span id="pr-h2">ZARA</span><span id="pr-h3" class="gold">SOCHIYE...</span></div>
+    <svg id="pr-svg" viewBox="0 0 1080 860" data-layout-allow-overflow>
+      <defs>
+        <radialGradient id="pr-bob"><stop offset="0" stop-color="#fff6d0" /><stop offset="0.5" stop-color="#ffc233" /><stop offset="1" stop-color="#a85a00" /></radialGradient>
+        <filter id="pr-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <linearGradient id="pr-line" x1="0" x2="1"><stop offset="0" stop-color="#9a6cff" /><stop offset="0.5" stop-color="#ffb800" /><stop offset="1" stop-color="#ff5a6a" /></linearGradient>
+      </defs>
+      <g id="pr-timeline">
+        <line x1="190" y1="648" x2="890" y2="648" stroke="url(#pr-line)" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+        <path d="M180,648 l18,-12 v24 Z M900,648 l-18,-12 v24 Z" fill="#ffd98a" />
+        <g id="pr-past"><circle id="pr-pastc" cx="280" cy="648" r="17" fill="#2a1240" stroke="#c9a6ff" stroke-width="4" /><text class="pr-lab" x="280" y="708">PAST</text><text class="pr-hin" x="280" y="748">अतीत</text></g>
+        <g id="pr-future"><circle id="pr-futc" cx="800" cy="648" r="17" fill="#2a1240" stroke="#ff8a96" stroke-width="4" /><text class="pr-lab" x="800" y="708">FUTURE</text><text class="pr-hin" x="800" y="748">भविष्य</text></g>
+        <g id="pr-now">
+          <circle id="pr-ring" cx="540" cy="648" r="40" fill="rgba(255,184,0,0.12)" stroke="#ffb800" stroke-width="4" filter="url(#pr-glow)" />
+          <circle id="pr-dot" cx="540" cy="648" r="17" fill="#ffb800" />
+          <text class="pr-lab" x="540" y="726" style="fill:#ffb800">PRESENT</text><text class="pr-hin" x="540" y="764">वर्तमान</text>
+        </g>
+        <text id="pr-q" x="540" y="650">?</text>
+      </g>
+      <g id="pr-pend">
+        <line x1="540" y1="396" x2="540" y2="566" stroke="#ffd98a" stroke-width="4" />
+        <circle cx="540" cy="584" r="22" fill="url(#pr-bob)" filter="url(#pr-glow)" />
+      </g>
+      <circle cx="540" cy="396" r="9" fill="#ffd98a" stroke="#7a4a00" stroke-width="3" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const S = 39.12, T = (a) => a - S;
+      const tl = gsap.timeline({ paused: true });
+      const O = { svgOrigin: "540 396" };
+      [["#pr-h1", 39.28], ["#pr-h2", 39.58], ["#pr-h3", 39.85]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, scale: 1.5, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, T(t));
+      });
+      tl.fromTo("#pr-timeline", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, T(40.2));
+      tl.fromTo("#pr-pend", { opacity: 0, rotation: 0, ...O }, { opacity: 1, rotation: 14, duration: 0.6, ease: "sine.out", ...O }, T(40.3));
+      tl.to("#pr-pend", { rotation: -12, duration: 0.6, ease: "sine.inOut", ...O }, T(40.9));
+      // "bhavishya" → swings to FUTURE
+      tl.to("#pr-pend", { rotation: -48, duration: 0.5, ease: "power2.out", ...O }, T(41.22));
+      tl.to("#pr-futc", { attr: { r: 24 }, fill: "#ff5a6a", duration: 0.3, ease: "power2.out" }, T(41.3));
+      tl.to("#pr-pend", { rotation: -40, duration: 1.2, ease: "sine.inOut", ...O }, T(41.75));
+      // "ateet" → swings to PAST
+      tl.to("#pr-pend", { rotation: 48, duration: 0.56, ease: "power2.inOut", ...O }, T(43.15));
+      tl.to("#pr-futc", { attr: { r: 17 }, fill: "#2a1240", duration: 0.3 }, T(43.2));
+      tl.to("#pr-pastc", { attr: { r: 24 }, fill: "#9a6cff", duration: 0.3, ease: "power2.out" }, T(43.4));
+      // "uljha rahega" — restless swinging, never resting on the present
+      [[-36, 44.05, 0.5], [30, 44.55, 0.48], [-24, 45.03, 0.46], [18, 45.49, 0.44], [-12, 45.93, 0.42], [7, 46.35, 0.4]].forEach(([r, t, d]) => {
+        tl.to("#pr-pend", { rotation: r, duration: d, ease: "sine.inOut", ...O }, T(t));
+      });
+      tl.to("#pr-pastc", { attr: { r: 17 }, fill: "#2a1240", duration: 0.3 }, T(44.6));
+      // "vartaman" — the present pulses with a question
+      tl.fromTo("#pr-ring", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.18, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 3, transformOrigin: "50% 50%" }, T(45.33));
+      tl.to("#pr-dot", { opacity: 0, duration: 0.15 }, T(45.8));
+      tl.fromTo("#pr-q", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 50%" }, T(45.82));
+      tl.to("#pr-q", { scale: 1.18, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, T(46.3));
+      // exit
+      tl.to(["#pr-svg", "#pr-head"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, T(46.66));
+      window.__timelines["present"] = tl;
+    })();
+  </script>
+</template>

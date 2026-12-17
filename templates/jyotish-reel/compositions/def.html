@@ -1,0 +1,110 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #df-chartwrap { position: absolute; left: 315px; top: 238px; width: 450px; height: 450px; }
+    #df-chart { position: absolute; left: 0; top: 0; width: 450px; height: 450px; overflow: visible; }
+    .df-line { fill: none; stroke: #ffc94a; stroke-width: 3.5; stroke-linecap: round; }
+    .df-orb text { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 900; font-size: 25px; fill: #2a1200; text-anchor: middle; dominant-baseline: central; }
+    .df-node text { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 900; font-size: 26px; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+    .df-tag { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 0.12em; fill: #ffd98a; text-anchor: middle; }
+    #df-banner {
+      position: absolute; left: 0; top: 708px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 36px; color: #fff; letter-spacing: 0.01em;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+    }
+    #df-banner b { color: #ffb800; text-shadow: 0 0 18px rgba(255, 170, 0, 0.6), 0 3px 12px rgba(0, 0, 0, 0.95); }
+    #df-eye { position: absolute; left: 400px; top: 300px; width: 280px; height: 170px; overflow: visible; }
+    #df-pehlu {
+      position: absolute; left: 0; top: 500px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; line-height: 1;
+      filter: drop-shadow(0 0 16px rgba(255, 160, 0, 0.5)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.9));
+    }
+    #df-pehlu span { background: linear-gradient(180deg, #fff4c8, #ffc233 55%, #c57a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #df-pehlu2 {
+      position: absolute; left: 0; top: 600px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.14em; color: #f3e6ff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
+    }
+  </style>
+  <div id="root" data-composition-id="def" data-width="1080" data-height="1920">
+    <div id="df-chartwrap">
+      <svg id="df-chart" viewBox="0 0 480 480" data-layout-allow-overflow>
+        <defs>
+          <radialGradient id="df-orbg"><stop offset="0" stop-color="#fff6d0" /><stop offset="0.55" stop-color="#ffc233" /><stop offset="1" stop-color="#c06a00" /></radialGradient>
+          <radialGradient id="df-nodeg"><stop offset="0" stop-color="#ff9a5a" /><stop offset="0.5" stop-color="#d4142c" /><stop offset="1" stop-color="#5a0010" /></radialGradient>
+          <filter id="df-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <linearGradient id="df-axisg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b4a" /><stop offset="0.5" stop-color="#ffb800" /><stop offset="1" stop-color="#ff3b4a" /></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="480" height="480" fill="rgba(14,6,26,0.62)" />
+        <polygon id="df-half" points="0,0 240,0 240,480 0,480" fill="rgba(255,184,0,0.16)" />
+        <g filter="url(#df-glow)">
+          <rect id="df-l1" class="df-line" x="2" y="2" width="476" height="476" pathLength="1" />
+          <path id="df-l2" class="df-line" d="M2,2 L478,478" pathLength="1" />
+          <path id="df-l3" class="df-line" d="M478,2 L2,478" pathLength="1" />
+          <path id="df-l4" class="df-line" d="M240,2 L478,240 L240,478 L2,240 Z" pathLength="1" />
+        </g>
+        <line id="df-axis" x1="240" y1="112" x2="240" y2="368" stroke="url(#df-axisg)" stroke-width="7" stroke-linecap="round" filter="url(#df-glow)" pathLength="1" />
+        <g id="df-rahu" class="df-node" filter="url(#df-glow)"><circle cx="240" cy="112" r="30" fill="url(#df-nodeg)" stroke="#ffd24a" stroke-width="3" /><text x="240" y="113">रा</text></g>
+        <text id="df-rahu-tag" class="df-tag" x="240" y="168">RAHU</text>
+        <g id="df-ketu" class="df-node" filter="url(#df-glow)"><circle cx="240" cy="368" r="30" fill="url(#df-nodeg)" stroke="#ffd24a" stroke-width="3" /><text x="240" y="369">के</text></g>
+        <text id="df-ketu-tag" class="df-tag" x="240" y="328">KETU</text>
+        <g class="df-orb" id="df-p1"><circle cx="92" cy="44" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="92" y="45">सू</text></g>
+        <g class="df-orb" id="df-p2"><circle cx="150" cy="44" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="150" y="45">चं</text></g>
+        <g class="df-orb" id="df-p3"><circle cx="44" cy="120" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="44" y="121">मं</text></g>
+        <g class="df-orb" id="df-p4"><circle cx="94" cy="240" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="94" y="241">बु</text></g>
+        <g class="df-orb" id="df-p5"><circle cx="150" cy="240" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="150" y="241">गु</text></g>
+        <g class="df-orb" id="df-p6"><circle cx="44" cy="360" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="44" y="361">शु</text></g>
+        <g class="df-orb" id="df-p7"><circle cx="120" cy="436" r="24" fill="url(#df-orbg)" filter="url(#df-glow)" /><text x="120" y="437">श</text></g>
+      </svg>
+    </div>
+    <div id="df-banner">7 GRAH EK TARAF <b>= KAAL SARP DOSH</b></div>
+    <svg id="df-eye" viewBox="-140 -85 280 170" data-layout-allow-overflow>
+      <defs><radialGradient id="df-iris"><stop offset="0" stop-color="#1a0600" /><stop offset="0.35" stop-color="#2a0c00" /><stop offset="0.4" stop-color="#ffb800" /><stop offset="1" stop-color="#8a4a00" /></radialGradient></defs>
+      <g id="df-eyeshape">
+        <path d="M-130,0 C-70,-78 70,-78 130,0 C70,78 -70,78 -130,0 Z" fill="rgba(20,8,30,0.85)" stroke="#ffc94a" stroke-width="5" />
+        <circle id="df-pupil" cx="0" cy="0" r="46" fill="url(#df-iris)" />
+        <circle cx="14" cy="-14" r="9" fill="#fff6d8" opacity="0.9" />
+      </g>
+    </svg>
+    <div id="df-pehlu"><span>EK ANDEKHA PEHLU</span></div>
+    <div id="df-pehlu2">JIS PAR KABHI DHYAN NAHI DIYA</div>
+  </div>
+  <script>
+    (() => {
+      const S = 9.76, T = (a) => a - S;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#df-l1", "#df-l2", "#df-l3", "#df-l4", "#df-axis"], { strokeDasharray: 1, strokeDashoffset: 1 });
+      // chart arrives from the hook's kundali and draws itself
+      tl.fromTo("#df-chartwrap", { scale: 0.42, opacity: 0.0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, T(9.76));
+      tl.to("#df-l1", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" }, T(9.82));
+      tl.to(["#df-l2", "#df-l3"], { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.12 }, T(10.15));
+      tl.to("#df-l4", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, T(10.45));
+      // Rahu, Ketu ignite on the spoken words
+      tl.fromTo("#df-rahu", { scale: 0, opacity: 0, svgOrigin: "240 112" }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)", svgOrigin: "240 112" }, T(10.98));
+      tl.fromTo("#df-rahu-tag", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T(11.1));
+      tl.fromTo("#df-ketu", { scale: 0, opacity: 0, svgOrigin: "240 368" }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)", svgOrigin: "240 368" }, T(11.42));
+      tl.fromTo("#df-ketu-tag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T(11.52));
+      // the Rahu–Ketu axis, then one side lights up ("ek taraf")
+      tl.to("#df-axis", { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, T(11.9));
+      tl.fromTo("#df-half", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, T(12.3));
+      // "sabhi saat grah" — seven planets populate the same side
+      ["#df-p1", "#df-p2", "#df-p3", "#df-p4", "#df-p5", "#df-p6", "#df-p7"].forEach((id, i) => {
+        tl.fromTo(id, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(2)", transformOrigin: "50% 50%" }, T(13.1 + i * 0.15));
+      });
+      // "= KAAL SARP DOSH"
+      tl.fromTo("#df-banner", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, T(15.15));
+      tl.fromTo("#df-axis", { opacity: 1 }, { opacity: 0.55, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, T(15.2));
+      // "Lekin aaj main aapko ek aisa pehlu..." — chart recedes, the hidden aspect opens
+      tl.to("#df-banner", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, T(17.05));
+      tl.to("#df-chartwrap", { scale: 0.7, y: -36, opacity: 0.22, filter: "blur(3px)", duration: 0.7, ease: "power2.inOut" }, T(17.05));
+      tl.fromTo("#df-eyeshape", { scaleY: 0.05, opacity: 0, transformOrigin: "50% 50%" }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "expo.out", transformOrigin: "50% 50%" }, T(17.4));
+      tl.fromTo("#df-pupil", { scale: 0.6, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: "power3.out", transformOrigin: "50% 50%" }, T(18.55));
+      tl.fromTo("#df-pehlu", { opacity: 0, scale: 1.25, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, T(18.6));
+      tl.fromTo("#df-pehlu2", { opacity: 0, scale: 1.12, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, T(20.1));
+      // exit
+      tl.to(["#df-eye", "#df-pehlu", "#df-pehlu2", "#df-chartwrap"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, T(21.9));
+      window.__timelines["def"] = tl;
+    })();
+  </script>
+</template>

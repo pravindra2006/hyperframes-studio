@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperFrames Studio — Starter Composition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #1a0b2e 0%, #090614 75%);
+      color: #fff; font-family: Montserrat, system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      text-align: center; padding: 48px 56px;
+      border: 2px solid rgba(255, 184, 0, 0.45);
+      border-radius: 28px; background: rgba(20, 14, 38, 0.72);
+    }
+    h1 { font-size: 56px; color: #ffb800; letter-spacing: 0.04em; }
+    p { margin-top: 16px; font-size: 26px; color: #cfc4e0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-duration="5" data-width="1080" data-height="1920">
+    <div class="card">
+      <h1>HYPERFRAMES STUDIO</h1>
+      <p>Drop raw footage in input/ and run templates/jyotish-reel</p>
+    </div>
+  </div>
+</body>
+</html>

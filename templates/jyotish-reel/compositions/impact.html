@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #im-head {
+      position: absolute; left: 0; top: 304px; width: 1080px; text-align: center; white-space: nowrap;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 40px; color: #fff; line-height: 1;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+    }
+    #im-head b { color: #ffb800; }
+    .im-card {
+      position: absolute; width: 432px; height: 170px; border-radius: 30px; display: flex; align-items: center; gap: 18px; padding: 0 22px;
+      background: linear-gradient(150deg, rgba(58, 30, 14, 0.9), rgba(22, 8, 30, 0.92));
+      border: 2.5px solid rgba(255, 190, 60, 0.8);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 150, 0, 0.18);
+    }
+    #im-c1 { left: 60px; top: 384px; } #im-c2 { left: 508px; top: 384px; }
+    #im-c3 { left: 60px; top: 578px; } #im-c4 { left: 508px; top: 578px; }
+    .im-ic { width: 96px; height: 96px; flex: none; }
+    .im-lab { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 42px; color: #fff; line-height: 1; letter-spacing: 0.01em; }
+    .im-hin { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 28px; color: #ffc94a; margin-top: 6px; }
+    .im-red { position: absolute; inset: -2.5px; border-radius: 30px; border: 3px solid #ff3b4a; box-shadow: 0 0 26px rgba(255, 40, 60, 0.7), inset 0 0 30px rgba(255, 40, 60, 0.25); opacity: 0; }
+    .im-q {
+      position: absolute; right: -14px; top: -16px; width: 50px; height: 50px; border-radius: 50%; background: #d4142c; border: 3px solid #ffd98a;
+      font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 32px; line-height: 44px; text-align: center; color: #fff; opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="impact" data-width="1080" data-height="1920">
+    <div id="im-head"><b>VARTAMAN</b> PAR DHYAN NAHI?</div>
+    <div class="im-card" id="im-c1">
+      <svg class="im-ic" viewBox="-50 -50 100 100"><circle r="47" fill="rgba(255,184,0,0.12)" stroke="#ffc94a" stroke-width="3" />
+        <rect x="-26" y="-12" width="52" height="34" rx="6" fill="none" stroke="#ffd98a" stroke-width="5" /><path d="M-10,-12 v-8 h20 v8" fill="none" stroke="#ffd98a" stroke-width="5" /><path d="M-26,2 h52" stroke="#ffd98a" stroke-width="4" /></svg>
+      <div><div class="im-lab">CAREER</div><div class="im-hin">करियर</div></div>
+      <div class="im-red"></div><div class="im-q">?</div>
+    </div>
+    <div class="im-card" id="im-c2">
+      <svg class="im-ic" viewBox="-50 -50 100 100"><circle r="47" fill="rgba(255,184,0,0.12)" stroke="#ffc94a" stroke-width="3" />
+        <path d="M-26,24 h52" stroke="#ffd98a" stroke-width="4" /><rect x="-22" y="4" width="10" height="18" fill="#ffd98a" /><rect x="-5" y="-6" width="10" height="28" fill="#ffd98a" /><rect x="12" y="-18" width="10" height="40" fill="#ffd98a" />
+        <path d="M-24,-6 L-6,-20 L4,-12 L22,-28" fill="none" stroke="#ffb800" stroke-width="4" stroke-linecap="round" /></svg>
+      <div><div class="im-lab">VYAPAR</div><div class="im-hin">व्यापार</div></div>
+      <div class="im-red"></div><div class="im-q">?</div>
+    </div>
+    <div class="im-card" id="im-c3">
+      <svg class="im-ic" viewBox="-50 -50 100 100"><circle r="47" fill="rgba(255,184,0,0.12)" stroke="#ffc94a" stroke-width="3" />
+        <path d="M0,26 C-34,4 -30,-22 -14,-22 C-6,-22 -2,-16 0,-12 C2,-16 6,-22 14,-22 C30,-22 34,4 0,26 Z" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linejoin="round" /></svg>
+      <div><div class="im-lab">RISHTE</div><div class="im-hin">रिश्ते</div></div>
+      <div class="im-red"></div><div class="im-q">?</div>
+    </div>
+    <div class="im-card" id="im-c4">
+      <svg class="im-ic" viewBox="-50 -50 100 100"><circle r="47" fill="rgba(255,184,0,0.12)" stroke="#ffc94a" stroke-width="3" />
+        <circle r="28" fill="none" stroke="#ffd98a" stroke-width="4" /><circle r="17" fill="none" stroke="#ffd98a" stroke-width="4" /><circle r="6" fill="#ffb800" />
+        <path d="M2,-2 L30,-30 M30,-30 l-10,1 M30,-30 l-1,10" stroke="#fff4c8" stroke-width="4" stroke-linecap="round" /></svg>
+      <div><div class="im-lab">LAKSHYA</div><div class="im-hin">लक्ष्य</div></div>
+      <div class="im-red"></div><div class="im-q">?</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const S = 46.88, T = (a) => a - S;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#im-head", { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, T(47.3));
+      [["#im-c1", 49.32], ["#im-c2", 50.22], ["#im-c3", 51.12], ["#im-c4", 52.64]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.55, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, T(t));
+      });
+      // "kaam kaise kar payega?" — everything is shaken
+      tl.to("#root .im-red", { opacity: 1, duration: 0.25, ease: "power2.out", stagger: 0.05 }, T(54.3));
+      tl.fromTo("#root .im-q", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)", stagger: 0.06 }, T(54.4));
+      tl.fromTo(["#im-c1", "#im-c2", "#im-c3", "#im-c4"], { x: 0 }, { x: 6, duration: 0.05, ease: "sine.inOut", yoyo: true, repeat: 5 }, T(54.35));
+      tl.to(["#im-c1", "#im-c3"], { x: -60, opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power3.in" }, T(55.28));
+      tl.to(["#im-c2", "#im-c4"], { x: 60, opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power3.in" }, T(55.28));
+      tl.to("#im-head", { opacity: 0, duration: 0.2, ease: "power2.in" }, T(55.3));
+      window.__timelines["impact"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    /* full-frame cosmos that takes over as the speaker dissolves */
+    #ot-sky {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background:
+        radial-gradient(ellipse 60% 26% at 50% 47%, rgba(120, 40, 20, 0.30), rgba(0, 0, 0, 0) 70%),
+        linear-gradient(to bottom, rgba(9, 6, 20, 0) 0%, rgba(9, 6, 20, 0) 40%, #160a28 56%, #120822 78%, #0b0616 100%);
+    }
+    #ot-halo {
+      position: absolute; left: 90px; top: 560px; width: 900px; height: 760px; border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 176, 60, 0.42) 0%, rgba(255, 120, 30, 0.16) 34%, rgba(120, 30, 40, 0.06) 56%, rgba(0, 0, 0, 0) 72%);
+    }
+    #ot-ring {
+      position: absolute; left: 290px; top: 690px; width: 500px; height: 500px; border-radius: 50%;
+      border: 3px solid rgba(255, 200, 90, 0.8); box-shadow: 0 0 30px rgba(255, 170, 40, 0.6), inset 0 0 30px rgba(255, 170, 40, 0.4);
+    }
+    #ot-logo-wrap { position: absolute; left: 130px; top: 790px; width: 820px; height: 298px; }
+    #ot-logo {
+      position: absolute; left: 0; top: 0; width: 820px; height: 298px;
+      filter: brightness(1.22) saturate(1.12) drop-shadow(0 0 26px rgba(255, 150, 40, 0.45));
+    }
+    /* golden shimmer that only lives on the logo's own pixels */
+    #ot-shine-mask {
+      position: absolute; left: 0; top: 0; width: 820px; height: 298px; overflow: hidden;
+      -webkit-mask-image: url("assets/logo.png"); mask-image: url("assets/logo.png");
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen;
+    }
+    #ot-shine {
+      position: absolute; left: -260px; top: -40px; width: 200px; height: 380px;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 236, 180, 0.95) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+    #ot-jai {
+      position: absolute; left: 0; top: 1132px; width: 1080px; text-align: center;
+      font-family: "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 44px; color: #ffd98a;
+      text-shadow: 0 0 20px rgba(255, 170, 40, 0.55), 0 3px 10px rgba(0, 0, 0, 0.8);
+    }
+    #ot-fade { position: absolute; inset: 0; background: #06030d; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="ot-sky"></div>
+    <div id="ot-halo"></div>
+    <div id="ot-ring"></div>
+    <div id="ot-logo-wrap">
+      <img id="ot-logo" src="assets/logo.png" alt="Brand Logo" />
+      <div id="ot-shine-mask"><div id="ot-shine"></div></div>
+    </div>
+    <div id="ot-jai">॥ जय गुरुदेव ॥</div>
+    <div id="ot-fade" data-layout-allow-occlusion></div>
+  </div>
+  <script>
+    (() => {
+      const S = 63.9, T = (a) => a - S;
+      const tl = gsap.timeline({ paused: true });
+      // the cosmos rises over the dissolving studio feed
+      tl.fromTo("#ot-sky", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.inOut" }, T(64.2));
+      tl.fromTo("#ot-halo", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, T(64.5));
+      // logo blooms in on the bell
+      tl.fromTo("#ot-logo", { opacity: 0, scale: 0.9, filter: "blur(14px) brightness(1.22) saturate(1.12) drop-shadow(0 0 26px rgba(255,150,40,0.45))" },
+        { opacity: 1, scale: 1, filter: "blur(0px) brightness(1.22) saturate(1.12) drop-shadow(0 0 26px rgba(255,150,40,0.45))", duration: 1.2, ease: "power3.out" }, T(64.7));
+      tl.fromTo("#ot-ring", { opacity: 0, scale: 0.7 }, { opacity: 0.85, scale: 1.0, duration: 0.5, ease: "power2.out" }, T(64.72));
+      tl.to("#ot-ring", { opacity: 0, scale: 1.9, duration: 1.4, ease: "power2.out" }, T(65.22));
+      // one slow golden shimmer across the gold, then the blessing
+      tl.fromTo("#ot-shine", { x: 0 }, { x: 1180, duration: 1.25, ease: "power2.inOut" }, T(65.6));
+      tl.fromTo("#ot-jai", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, T(65.75));
+      // a very gentle settle so the frame never freezes, then fade to night
+      tl.fromTo("#ot-logo-wrap", { scale: 1 }, { scale: 1.03, duration: 3.0, ease: "sine.inOut" }, T(65.4));
+      tl.fromTo("#ot-fade", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.inOut" }, T(67.38));
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>
